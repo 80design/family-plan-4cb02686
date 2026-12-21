@@ -55,6 +55,17 @@
   .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: .82rem; padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity .12s; white-space: nowrap; z-index: 9; }
 
   /* stocks */
+  .pie { display: flex; align-items: center; gap: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+  .pie svg { width: 190px; flex: none; }
+  .pie svg path { cursor: pointer; }
+  .pie .pc1 { font-size: 11px; fill: #75716a; }
+  .pie .pc2 { font-size: 22px; font-weight: 700; fill: #2b2a27; }
+  .plg { list-style: none; margin: 0; padding: 0; flex: 1; font-size: .9rem; }
+  .plg li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .plg .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .plg .ln { flex: 1; color: var(--ink2); }
+  .plg .lp { font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .pie { flex-direction: column; align-items: stretch; } .pie svg { width: 190px; align-self: center; } }
   .stocks { display: flex; flex-direction: column; gap: 10px; }
   .stock { background: var(--paper); border-radius: 16px; padding: 18px 18px 16px; border: 1px solid var(--line); }
   .stock .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -127,6 +138,7 @@
   <section>
     <h2>국내 주식은 일곱 곳에</h2>
     <p class="desc">반도체에만 몰리지 않도록 은행, 방산, 화장품처럼 서로 다르게 움직이는 곳을 섞었어요. 대기 자금까지 들어가면 국내 주식은 모두 6,815만원이에요.</p>
+    <div class="pie"><svg viewBox="0 0 200 200" role="img" aria-label="국내 주식 7종목 비중 도넛 차트"><path d="M100.94 10.00A90 90 0 0 1 189.88 104.71L157.92 103.04A58 58 0 0 0 100.61 42.00Z" fill="#1f4239" data-tip="KODEX 200 26% · 약 1,772만원"/><path d="M189.76 106.59A90 90 0 0 1 149.02 175.48L131.59 148.64A58 58 0 0 0 157.84 104.25Z" fill="#2d5749" data-tip="SK하이닉스 15% · 약 1,022만원"/><path d="M147.43 176.49A90 90 0 0 1 67.75 184.02L79.21 154.15A58 58 0 0 0 130.56 149.29Z" fill="#3a6b5c" data-tip="KB금융 15% · 약 1,022만원"/><path d="M65.99 183.33A90 90 0 0 1 14.70 128.71L45.03 118.50A58 58 0 0 0 78.09 153.70Z" fill="#4d8070" data-tip="한화에어로스페이스 14% · 약 954만원"/><path d="M14.12 126.91A90 90 0 0 1 14.12 73.09L44.65 82.66A58 58 0 0 0 44.65 117.34Z" fill="#5f9180" data-tip="HD현대일렉트릭 10% · 약 682만원"/><path d="M14.70 71.29A90 90 0 0 1 46.34 27.75L65.42 53.44A58 58 0 0 0 45.03 81.50Z" fill="#79a695" data-tip="현대모비스 10% · 약 682만원"/><path d="M47.86 26.64A90 90 0 0 1 99.06 10.00L99.39 42.00A58 58 0 0 0 66.40 52.72Z" fill="#9dbdb0" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><text x="100" y="96" text-anchor="middle" class="pc1">국내 주식</text><text x="100" y="118" text-anchor="middle" class="pc2">7곳</text></svg><ul class="plg"><li><span class="dot" style="background:#1f4239"></span><span class="ln">KODEX 200</span><span class="lp">26%</span></li><li><span class="dot" style="background:#2d5749"></span><span class="ln">SK하이닉스</span><span class="lp">15%</span></li><li><span class="dot" style="background:#3a6b5c"></span><span class="ln">KB금융</span><span class="lp">15%</span></li><li><span class="dot" style="background:#4d8070"></span><span class="ln">한화에어로스페이스</span><span class="lp">14%</span></li><li><span class="dot" style="background:#5f9180"></span><span class="ln">HD현대일렉트릭</span><span class="lp">10%</span></li><li><span class="dot" style="background:#79a695"></span><span class="ln">현대모비스</span><span class="lp">10%</span></li><li><span class="dot" style="background:#9dbdb0"></span><span class="ln">SOL 화장품 ETF</span><span class="lp">10%</span></li></ul></div>
     <div class="stocks">
       <div class="stock"><div class="top"><span class="nm">KODEX 200<span class="what">코스피 200개 묶음</span></span><span class="pct">26%</span></div><div class="meter"><i style="width:100%"></i></div><p>시장 전체를 한 번에 사는 바탕이에요. 종목 하나가 잘못돼도 전체가 크게 흔들리지 않아서, 나머지 종목이 틀렸을 때 계좌를 받쳐 줘요. 코스피가 고점보다 40% 넘게 내려와 있어서 지금부터 3년을 보면 되돌림 여지도 있어요.</p><p class="sub">다만 안에 반도체가 절반쯤 들어 있어요. 그래서 반도체 합산 비중에 포함해서 따져요. 코스피가 많이 떨어지면 나눠 사기로 한 몫을 앞당겨 더 담아요.</p></div>
       <div class="stock"><div class="top"><span class="nm">SK하이닉스<span class="what">메모리 반도체</span></span><span class="pct">15%</span></div><div class="meter"><i style="width:57.7%"></i></div><p>AI 서버에 들어가는 메모리를 만드는 회사라, 이번 계획에서 수익을 가장 크게 노리는 종목이에요. 2027년까지 수요가 이어질 거라고 보는 분야예요.</p><p class="sub">대신 최근 1년 동안 고점에서 65%까지 내려간 적이 있을 만큼 오르내림이 커요. 그래서 15%(약 1,020만원, 8주 안팎)까지만 담고, 반도체 합산이 55%를 넘으면 더 사지 않아요.</p></div>
