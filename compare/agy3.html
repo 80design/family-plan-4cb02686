@@ -13,7 +13,7 @@
     --ink: #2b2a27;
     --ink2: #535e64;
     --ink-page-sub: #75716a;
-    --card-bg: #d3e5ec;
+    --card-bg: linear-gradient(180deg, #d9e8ef 0%, #d5e4ec 52%, #d0e1e9 100%);
     --card-border: #c3d9e1;
   }
 
@@ -189,70 +189,70 @@
         alt="국내 주식 7종목 비중 3D 클레이 도넛 차트"
       >
 
-      <!-- Leader lines in 960x840 image coordinate space (terminating neatly behind frosted pill edges so zero gap at 360~480px) -->
+      <!-- Leader lines in 960x840 image coordinate space (dots strictly on frosted glass top faces, clear of floor reflection) -->
       <svg class="leader-svg" viewBox="0 0 960 840" aria-hidden="true">
         <!-- 현대일렉트릭 (보라 10%): top-center-left -->
-        <polyline class="leader-line" points="389,243 356,134 306,66" />
-        <circle class="leader-dot" cx="389" cy="243" r="7.5" />
+        <polyline class="leader-line" points="389,235 356,128 306,64" />
+        <circle class="leader-dot" cx="389" cy="235" r="7.5" />
 
         <!-- 현대모비스 (청록 10%): top-center-right -->
-        <polyline class="leader-line" points="526,233 554,134 586,66" />
-        <circle class="leader-dot" cx="526" cy="233" r="7.5" />
+        <polyline class="leader-line" points="526,225 554,128 586,64" />
+        <circle class="leader-dot" cx="526" cy="225" r="7.5" />
 
         <!-- 한화에어로 (주황 14%): upper-left -->
-        <polyline class="leader-line" points="267,303 210,194 130,194" />
-        <circle class="leader-dot" cx="267" cy="303" r="7.5" />
+        <polyline class="leader-line" points="267,295 210,188 130,188" />
+        <circle class="leader-dot" cx="267" cy="295" r="7.5" />
 
-        <!-- 화장품 ETF (분홍 10%): upper-right (dead-center on pink top surface, clear of green cliff) -->
-        <polyline class="leader-line" points="622,238 696,192 840,192" />
-        <circle class="leader-dot" cx="622" cy="238" r="7.5" />
+        <!-- 화장품 ETF (분홍 10%): upper-right (dead-center on pink glass top face) -->
+        <polyline class="leader-line" points="622,230 696,188 840,188" />
+        <circle class="leader-dot" cx="622" cy="230" r="7.5" />
 
         <!-- KB금융 (파랑 15%): lower-mid-left -->
-        <polyline class="leader-line" points="268,433 212,526 130,526" />
-        <circle class="leader-dot" cx="268" cy="433" r="7.5" />
+        <polyline class="leader-line" points="268,425 212,518 130,518" />
+        <circle class="leader-dot" cx="268" cy="425" r="7.5" />
 
         <!-- 하이닉스 (노랑 15%): bottom-left -->
-        <polyline class="leader-line" points="451,525 364,752 210,752" />
-        <circle class="leader-dot" cx="451" cy="525" r="7.5" />
+        <polyline class="leader-line" points="451,517 364,760 210,760" />
+        <circle class="leader-dot" cx="451" cy="517" r="7.5" />
 
-        <!-- KODEX 200 (초록 26%): bottom-right (pointing directly into the towering front green slice) -->
-        <polyline class="leader-line" points="694,408 756,752 800,752" />
-        <circle class="leader-dot" cx="694" cy="408" r="7.5" />
+        <!-- KODEX 200 (초록 26%): bottom-right (pointing cleanly into the towering front emerald glass top face) -->
+        <polyline class="leader-line" points="694,400 756,760 800,760" />
+        <circle class="leader-dot" cx="694" cy="400" r="7.5" />
       </svg>
 
       <!-- HTML labels positioned in exact % of the 960x840 image -->
       <div class="labels-overlay" aria-hidden="true">
-        <div class="callout align-center" style="left: 30.8%; top: 7.4%;">
+        <div class="callout align-center" style="left: 30.8%; top: 7.2%;">
           <span class="nm">현대일렉트릭</span>
           <span class="mt">10% · 682만</span>
         </div>
 
-        <div class="callout align-center" style="left: 61.0%; top: 7.4%;">
+        <div class="callout align-center" style="left: 61.0%; top: 7.2%;">
           <span class="nm">현대모비스</span>
           <span class="mt">10% · 682만</span>
         </div>
 
-        <div class="callout align-left" style="left: 1.8%; top: 23.0%;">
+        <div class="callout align-left" style="left: 1.8%; top: 22.4%;">
           <span class="nm">한화에어로</span>
           <span class="mt">14% · 954만</span>
         </div>
 
-        <div class="callout align-right" style="left: 98.2%; top: 22.8%;">
+        <div class="callout align-right" style="left: 98.2%; top: 22.4%;">
           <span class="nm">화장품 ETF</span>
           <span class="mt">10% · 682만</span>
         </div>
 
-        <div class="callout align-left" style="left: 1.8%; top: 62.6%;">
+        <div class="callout align-left" style="left: 1.8%; top: 61.8%;">
           <span class="nm">KB금융</span>
           <span class="mt">15% · 1,022만</span>
         </div>
 
-        <div class="callout align-left" style="left: 4.0%; top: 89.5%;">
+        <div class="callout align-left" style="left: 3.5%; top: 90.5%;">
           <span class="nm">하이닉스</span>
           <span class="mt">15% · 1,022만</span>
         </div>
 
-        <div class="callout align-right" style="left: 96.2%; top: 89.5%;">
+        <div class="callout align-right" style="left: 96.5%; top: 90.5%;">
           <span class="nm">KODEX 200</span>
           <span class="mt">26% · 1,772만</span>
         </div>
