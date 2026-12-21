@@ -12,141 +12,115 @@
   main { max-width: 640px; margin: 0 auto; padding: 40px 18px 60px; }
   h2 { font-size: 1.3rem; margin: 0 0 14px; letter-spacing: -0.02em; }
   .tag { font-size: .78rem; color: #75716a; margin-bottom: 6px; }
-  .card { background: #fff; border: 1px solid #ebe7df; border-radius: 16px; overflow: hidden; }
-  .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.66; }
+  .card { border-radius: 16px; overflow: hidden; background: #dbeaee; }
+  .stage { position: relative; width: 100%; aspect-ratio: 1 / 0.8; }
   .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
-  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .stage .l1 { font-weight: 700; fill: #2b2a27; }
-  .stage .l2 { fill: #75716a; }
-  .fallback { display: none; padding: 16px 20px; margin: 0; }
-  .nogl .fallback { display: block; }
+  .legend { list-style: none; margin: 0; padding: 4px 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .legend li { display: flex; gap: 9px; align-items: flex-start; }
+  .legend i { width: 11px; height: 11px; border-radius: 4px; margin-top: 5px; flex: none; }
+  .legend b { display: block; font-size: .95rem; }
+  .legend span { font-size: .8rem; color: #5f6b6e; }
+  @media (max-width: 330px) { .legend { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="tag">비교 시안 · Claude (three.js)</div>
+  <div class="tag">비교 시안 2차 · Claude (three.js)</div>
   <h2>국내 주식은 일곱 곳에</h2>
-  <div class="card"><div class="stage" id="stage"><svg id="ov"></svg></div>
-    <ul class="fallback" id="fb"></ul></div>
+  <div class="card"><div class="stage" id="stage"></div><ul class="legend" id="lg"></ul></div>
 </main>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const DATA = [
-  ['KODEX 200', 26, '1,772만', '#5cbf95'],
-  ['하이닉스', 15, '1,022만', '#f2c75c'],
-  ['KB금융', 15, '1,022만', '#6f9fe0'],
-  ['한화에어로', 14, '954만', '#f0955f'],
-  ['현대일렉트릭', 10, '682만', '#a68ae0'],
-  ['현대모비스', 10, '682만', '#5cc3d1'],
-  ['화장품 ETF', 10, '682만', '#ef8fae'],
+  ['KODEX 200', 26, '1,772만', '#4bb488'],
+  ['하이닉스', 15, '1,022만', '#f5c443'],
+  ['KB금융', 15, '1,022만', '#5b8fe6'],
+  ['한화에어로', 14, '954만', '#f68a4c'],
+  ['현대일렉트릭', 10, '682만', '#9c7ce6'],
+  ['현대모비스', 10, '682만', '#45b8cc'],
+  ['화장품 ETF', 10, '682만', '#f082a6'],
 ];
-const stage = document.getElementById('stage'), ov = document.getElementById('ov');
-document.getElementById('fb').innerHTML = DATA.map(d => `<li>${d[0]} ${d[1]}% · ${d[2]}</li>`).join('');
-
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-catch (e) { document.querySelector('.card').classList.add('nogl'); throw e; }
+document.getElementById('lg').innerHTML = DATA.map(d => `<li><i style="background:${d[3]}"></i><div><b>${d[0]}</b><span>${d[1]}% · ${d[2]}</span></div></li>`).join('');
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 0.92;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.VSMShadowMap;
-stage.prepend(renderer.domElement);
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.append(renderer.domElement);
 
 const scene = new THREE.Scene();
+const BG = new THREE.Color('#dbeaee'); scene.background = BG;
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.4;
+scene.environmentIntensity = 0.28;
 
-const RO = 1, RI = 0.5, H = 0.34, GAP = 0.025;
-const group = new THREE.Group(); scene.add(group);
-const anchors = [];
-let start = 0;
-for (const [name, pct, amt, hex] of DATA) {
-  const sw = pct / 100 * Math.PI * 2;
-  const a0 = start, a1 = start + sw, mid = start + sw / 2; start = a1;
-  // shape in XY; angle measured clockwise from "back" (−Z after rotation)
-  const shp = new THREE.Shape();
-  const P = (r, a) => new THREE.Vector2(r * Math.sin(a), r * Math.cos(a));
-  const g = GAP / 2;
-  const ao0 = a0 + g / RO, ao1 = a1 - g / RO, ai0 = a0 + g / RI, ai1 = a1 - g / RI;
-  shp.moveTo(...P(RO, ao0).toArray());
-  for (let i = 1; i <= 64; i++) { const a = ao0 + (ao1 - ao0) * i / 64; shp.lineTo(...P(RO, a).toArray()); }
-  for (let i = 0; i <= 40; i++) { const a = ai1 + (ai0 - ai1) * i / 40; shp.lineTo(...P(RI, a).toArray()); }
-  shp.closePath();
-  const geo = new THREE.ExtrudeGeometry(shp, { depth: H - 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.022, bevelSegments: 5, curveSegments: 1 });
-  geo.rotateX(-Math.PI / 2); // extrude along +Y
-  geo.translate(0, 0.03, 0);
-  geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: 0.72, metalness: 0 });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.castShadow = true; mesh.receiveShadow = true;
-  group.add(mesh);
-  // shape Y maps to −Z after rotateX(−90°): x = r sin a, z = −r cos a  (a=0 → back)
-  const rm = (RO + RI) / 2;
-  anchors.push({ name, pct, amt, mid,
-    top: new THREE.Vector3(rm * Math.sin(mid), H, -rm * Math.cos(mid)),
-    edge: new THREE.Vector3(RO * 1.04 * Math.sin(mid), H * 0.55, -RO * 1.04 * Math.cos(mid)) });
+const RO = 1, RI = 0.5, GAP = 0.004, LIFT = 0.16;
+const hOf = p => 0.4 + (p - 10) / 16 * 0.1;   // 10% → 0.40, 26% → 0.50
+const donut = new THREE.Group(); scene.add(donut);
+let a = 0;
+for (const [, pct, , hex] of DATA) {
+  const sw = pct / 100 * Math.PI * 2, a0 = a, a1 = a + sw; a = a1;
+  const P = (r, t) => [r * Math.sin(t), r * Math.cos(t)];
+  const g = GAP / 2, o0 = a0 + g / RO, o1 = a1 - g / RO, i0 = a0 + g / RI, i1 = a1 - g / RI;
+  const s = new THREE.Shape(); s.moveTo(...P(RO, o0));
+  for (let k = 1; k <= 72; k++) s.lineTo(...P(RO, o0 + (o1 - o0) * k / 72));
+  for (let k = 0; k <= 48; k++) s.lineTo(...P(RI, i1 + (i0 - i1) * k / 48));
+  s.closePath();
+  const H = hOf(pct), BV = 0.035;
+  const geo = new THREE.ExtrudeGeometry(s, { depth: H - 2 * BV, bevelEnabled: true, bevelThickness: BV, bevelSize: BV * 0.8, bevelSegments: 6, curveSegments: 1 });
+  geo.rotateX(-Math.PI / 2); geo.translate(0, BV, 0); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: hex, roughness: 0.8, metalness: 0 }));
+  m.castShadow = true; m.receiveShadow = true; donut.add(m);
 }
+donut.position.y = LIFT;
+donut.rotation.y = THREE.MathUtils.degToRad(-14);
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.16 }));
-ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0xf3ece2, 0.75));
-const key = new THREE.DirectionalLight(0xffffff, 1.6);
-key.position.set(-1.6, 5, 1.8); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 18; key.shadow.blurSamples = 25;
-Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.5, far: 12 });
-key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+const sc = document.createElement('canvas'); sc.width = sc.height = 256;
+const cx = sc.getContext('2d'), gr = cx.createRadialGradient(128, 128, 10, 128, 128, 128);
+gr.addColorStop(0, 'rgba(38,86,100,0.42)'); gr.addColorStop(0.5, 'rgba(38,86,100,0.22)'); gr.addColorStop(1, 'rgba(38,86,100,0)');
+cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.scale.set(3.0, 2.5, 1); shadow.position.set(0.18, 0.001, 0.05); scene.add(shadow);
+scene.add(new THREE.HemisphereLight('#ffffff', '#9fc6cf', 1.05));
+const key = new THREE.DirectionalLight('#fffaf3', 1.9);
+key.position.set(-2.5, 6, 3.2); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); 
+Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 1, far: 15 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
 scene.add(key);
-const fill = new THREE.DirectionalLight(0xfff6ee, 0.35); fill.position.set(3, 2, 1); scene.add(fill);
+const rim = new THREE.DirectionalLight('#e6f6ff', 0.55); rim.position.set(3, 2.5, -2); scene.add(rim);
 
-const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
-const EL = THREE.MathUtils.degToRad(40), DIST = 7.2;
-camera.position.set(0, DIST * Math.sin(EL), DIST * Math.cos(EL));
-camera.lookAt(0, 0.05, 0);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+const EL = THREE.MathUtils.degToRad(28), DIST = 4.4;
+camera.position.set(0, DIST * Math.sin(EL) + 0.2, DIST * Math.cos(EL));
+camera.lookAt(0, 0.22, 0);
 
-const NS = 'http://www.w3.org/2000/svg';
-function proj(v, w, h) { const p = v.clone().project(camera); return [(p.x + 1) / 2 * w, (1 - p.y) / 2 * h]; }
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const ao = new GTAOPass(scene, camera, 1, 1);
+ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1, scale: 1.2, samples: 16 });
+ao.blendIntensity = 0.85;
+composer.addPass(ao);
+composer.addPass(new OutputPass());
+
 function layout() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  // fit: pie diameter ≈ 56% of width, leaving room for labels on both sides
-  camera.zoom = 1; camera.updateProjectionMatrix();
-  const [lx] = proj(new THREE.Vector3(-RO, 0, 0), w, h), [rx] = proj(new THREE.Vector3(RO, 0, 0), w, h);
-  camera.zoom = (w * 0.5) / (rx - lx); camera.updateProjectionMatrix();
-  renderer.render(scene, camera);
-  const [L] = proj(new THREE.Vector3(-RO, H / 2, 0), w, h), [R] = proj(new THREE.Vector3(RO, H / 2, 0), w, h);
-  const fs = Math.max(12, Math.min(16, w * 0.031)), fs2 = fs * 0.8, sp = fs * 2.75;
-  ov.setAttribute('viewBox', `0 0 ${w} ${h}`); ov.innerHTML = '';
-  for (const right of [true, false]) {
-    const g = anchors.filter(a => (Math.sin(a.mid) > 0) === right)
-      .map(a => ({ a, t: proj(a.top, w, h), e: proj(a.edge, w, h) }))
-      .sort((p, q) => p.e[1] - q.e[1]);
-    const ys = g.map(p => p.e[1]);
-    ys[0] = Math.max(ys[0], fs * 1.6);
-    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + sp);
-    const over = ys[ys.length - 1] - (h - fs * 1.4);
-    if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] -= over;
-    g.forEach((p, i) => {
-      const y = ys[i], x = right ? R + 12 : L - 12, tx = right ? x + 4 : x - 4, anc = right ? 'start' : 'end';
-      const pl = document.createElementNS(NS, 'polyline');
-      pl.setAttribute('points', `${p.t[0]},${p.t[1]} ${p.e[0]},${p.e[1]} ${x},${y}`);
-      Object.entries({ fill: 'none', stroke: '#5f5a52', 'stroke-opacity': .7, 'stroke-width': 1 }).forEach(([k, v]) => pl.setAttribute(k, v));
-      const c = document.createElementNS(NS, 'circle');
-      Object.entries({ cx: p.t[0], cy: p.t[1], r: 3, fill: '#fff', stroke: '#5f5a52', 'stroke-opacity': .6, 'stroke-width': .8 }).forEach(([k, v]) => c.setAttribute(k, v));
-      const t1 = document.createElementNS(NS, 'text'), t2 = document.createElementNS(NS, 'text');
-      Object.entries({ x: tx, y: y - fs * 0.25, 'text-anchor': anc, class: 'l1', 'font-size': fs }).forEach(([k, v]) => t1.setAttribute(k, v));
-      Object.entries({ x: tx, y: y + fs * 0.95, 'text-anchor': anc, class: 'l2', 'font-size': fs2 }).forEach(([k, v]) => t2.setAttribute(k, v));
-      t1.textContent = p.a.name; t2.textContent = `${p.a.pct}% · ${p.a.amt}`;
-      ov.append(pl, c, t1, t2);
-    });
-  }
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  composer.render();
+  const gl = renderer.getContext(), px = new Uint8Array(4);
+  gl.readPixels(2, gl.drawingBufferHeight - 3, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  document.querySelector('.card').style.background = `rgb(${px[0]},${px[1]},${px[2]})`;
 }
 new ResizeObserver(layout).observe(stage);
 layout();
