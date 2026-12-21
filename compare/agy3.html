@@ -5,17 +5,16 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국내 주식은 일곱 곳에 — 3D 일러스트 시안 (3차)</title>
+<title>국내 주식은 일곱 곳에 — 3D 일러스트 시안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     --bg: #faf8f4;
     --ink: #2b2a27;
-    --ink2: #586369;
+    --ink2: #535e64;
     --ink-page-sub: #75716a;
-    --card-bg: #d2e5ec;
+    --card-bg: #d3e6ec;
     --card-border: #c3d9e1;
-    --divider: rgba(48, 82, 96, 0.12);
   }
 
   * {
@@ -41,7 +40,7 @@
   main {
     max-width: 520px;
     margin: 0 auto;
-    padding: clamp(26px, 6.5vw, 48px) clamp(14px, 4.2vw, 22px) 48px;
+    padding: clamp(24px, 6vw, 46px) clamp(12px, 3.8vw, 22px) 48px;
   }
 
   h1 {
@@ -67,85 +66,110 @@
     overflow: hidden;
   }
 
-  .hero-wrap {
+  /* Stage matches exact 960:840 aspect ratio of donut.webp so % coords stay locked across 360~480px+ */
+  .donut-stage {
+    position: relative;
     width: 100%;
-    padding: 4px 0 0;
+    aspect-ratio: 960 / 840;
     user-select: none;
     -webkit-user-select: none;
   }
 
-  .hero-img {
+  .donut-img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
   }
 
-  .legend-panel {
-    padding: 4px clamp(16px, 4.8vw, 24px) clamp(18px, 5vw, 24px);
+  .leader-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
   }
 
-  .legend-divider {
-    height: 1px;
-    background: var(--divider);
-    margin: 0 0 14px;
+  .leader-line {
+    fill: none;
+    stroke: rgba(34, 52, 60, 0.56);
+    stroke-width: 3.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .legend-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 14px;
+  .leader-dot {
+    fill: #ffffff;
+    stroke: rgba(34, 52, 60, 0.72);
+    stroke-width: 2.8;
   }
 
-  .legend-item {
-    display: grid;
-    grid-template-columns: 10px minmax(0, 1fr);
-    column-gap: 9px;
-    align-items: start;
+  .labels-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
   }
 
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-top: 4px;
-    box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(42, 70, 82, 0.14);
+  /* Direct callout pills: legible >= 12px even at 360px, zero color-matching needed */
+  .callout {
+    position: absolute;
+    display: inline-flex;
+    flex-direction: column;
+    padding: clamp(3px, 0.9vw, 5px) clamp(6px, 1.8vw, 9px);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(34, 62, 74, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    line-height: 1.24;
   }
 
-  .legend-text {
-    min-width: 0;
-  }
-
-  .legend-name {
-    display: block;
-    font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+  .callout .nm {
+    font-size: clamp(12px, 3.3vw, 13.5px);
     font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
     color: var(--ink);
+    letter-spacing: -0.03em;
   }
 
-  .legend-meta {
-    display: block;
-    font-size: clamp(0.76rem, 3.1vw, 0.82rem);
+  .callout .mt {
+    font-size: clamp(12px, 3.05vw, 12.5px);
     font-weight: 500;
-    line-height: 1.35;
     color: var(--ink2);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
     margin-top: 1px;
   }
 
-  @media (max-width: 319px) {
-    .legend-grid {
-      grid-template-columns: 1fr;
-    }
+  .callout.align-center {
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .callout.align-left {
+    transform: translate(0, -50%);
+    text-align: left;
+  }
+
+  .callout.align-right {
+    transform: translate(-100%, -50%);
+    text-align: right;
+  }
+
+  /* Screen-reader accessible data summary */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>
 </head>
@@ -155,69 +179,93 @@
   <p class="desc">대기 자금까지 들어가면 국내 주식은 모두 6,815만원이에요.</p>
 
   <div class="illust-card">
-    <div class="hero-wrap">
+    <div class="donut-stage">
       <img
-        class="hero-img"
+        class="donut-img"
         src="ref/donut.webp"
         width="960"
-        height="720"
+        height="840"
         decoding="async"
-        alt="국내 주식 7종목 비중 3D 클레이 도넛 일러스트: KODEX 200 26%, 하이닉스 15%, KB금융 15%, 한화에어로 14%, 현대일렉트릭 10%, 현대모비스 10%, 화장품 ETF 10%"
+        alt="국내 주식 7종목 비중 3D 클레이 도넛 차트"
       >
-    </div>
 
-    <div class="legend-panel">
-      <div class="legend-divider" aria-hidden="true"></div>
-      <ul class="legend-grid" aria-label="국내 주식 7종목 비중 목록">
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#43bc84"></span>
-          <span class="legend-text">
-            <span class="legend-name">KODEX 200</span>
-            <span class="legend-meta">26% · 1,772만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#f6c445"></span>
-          <span class="legend-text">
-            <span class="legend-name">하이닉스</span>
-            <span class="legend-meta">15% · 1,022만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#538ee6"></span>
-          <span class="legend-text">
-            <span class="legend-name">KB금융</span>
-            <span class="legend-meta">15% · 1,022만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#f27c4a"></span>
-          <span class="legend-text">
-            <span class="legend-name">한화에어로</span>
-            <span class="legend-meta">14% · 954만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#9674e2"></span>
-          <span class="legend-text">
-            <span class="legend-name">현대일렉트릭</span>
-            <span class="legend-meta">10% · 682만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#38b8ce"></span>
-          <span class="legend-text">
-            <span class="legend-name">현대모비스</span>
-            <span class="legend-meta">10% · 682만</span>
-          </span>
-        </li>
-        <li class="legend-item">
-          <span class="legend-dot" style="background:#ef769e"></span>
-          <span class="legend-text">
-            <span class="legend-name">화장품 ETF</span>
-            <span class="legend-meta">10% · 682만</span>
-          </span>
-        </li>
+      <!-- Leader lines in 960x840 image coordinate space (terminating neatly behind frosted pill edges so zero gap at 360~480px) -->
+      <svg class="leader-svg" viewBox="0 0 960 840" aria-hidden="true">
+        <!-- 현대일렉트릭 (보라 10%): top-center-left -->
+        <polyline class="leader-line" points="424,248 398,144 352,78" />
+        <circle class="leader-dot" cx="424" cy="248" r="7.5" />
+
+        <!-- 현대모비스 (청록 10%): top-center-right -->
+        <polyline class="leader-line" points="536,248 566,144 622,78" />
+        <circle class="leader-dot" cx="536" cy="248" r="7.5" />
+
+        <!-- 한화에어로 (주황 14%): upper-left -->
+        <polyline class="leader-line" points="316,294 252,202 150,202" />
+        <circle class="leader-dot" cx="316" cy="294" r="7.5" />
+
+        <!-- 화장품 ETF (분홍 10%): upper-right (anchored squarely in pink top surface) -->
+        <polyline class="leader-line" points="622,262 678,204 820,204" />
+        <circle class="leader-dot" cx="622" cy="262" r="7.5" />
+
+        <!-- KB금융 (파랑 15%): mid-left (anchored squarely in blue top surface, clear of pill at 360px) -->
+        <polyline class="leader-line" points="312,406 254,484 150,484" />
+        <circle class="leader-dot" cx="312" cy="406" r="7.5" />
+
+        <!-- 하이닉스 (노랑 15%): bottom-left -->
+        <polyline class="leader-line" points="426,496 346,716 200,716" />
+        <circle class="leader-dot" cx="426" cy="496" r="7.5" />
+
+        <!-- KODEX 200 (초록 26%): bottom-right -->
+        <polyline class="leader-line" points="656,442 718,716 780,716" />
+        <circle class="leader-dot" cx="656" cy="442" r="7.5" />
+      </svg>
+
+      <!-- HTML labels positioned in exact % of the 960x840 image -->
+      <div class="labels-overlay" aria-hidden="true">
+        <div class="callout align-center" style="left: 34.5%; top: 8.2%;">
+          <span class="nm">현대일렉트릭</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-center" style="left: 66.5%; top: 8.2%;">
+          <span class="nm">현대모비스</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 2.0%; top: 24.0%;">
+          <span class="nm">한화에어로</span>
+          <span class="mt">14% · 954만</span>
+        </div>
+
+        <div class="callout align-right" style="left: 98.0%; top: 24.2%;">
+          <span class="nm">화장품 ETF</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 1.8%; top: 57.6%;">
+          <span class="nm">KB금융</span>
+          <span class="mt">15% · 1,022만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 4.0%; top: 85.2%;">
+          <span class="nm">하이닉스</span>
+          <span class="mt">15% · 1,022만</span>
+        </div>
+
+        <div class="callout align-right" style="left: 96.0%; top: 85.2%;">
+          <span class="nm">KODEX 200</span>
+          <span class="mt">26% · 1,772만</span>
+        </div>
+      </div>
+
+      <ul class="sr-only">
+        <li>KODEX 200: 26%, 1,772만</li>
+        <li>하이닉스: 15%, 1,022만</li>
+        <li>KB금융: 15%, 1,022만</li>
+        <li>한화에어로: 14%, 954만</li>
+        <li>현대일렉트릭: 10%, 682만</li>
+        <li>현대모비스: 10%, 682만</li>
+        <li>화장품 ETF: 10%, 682만</li>
       </ul>
     </div>
   </div>
