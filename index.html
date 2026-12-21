@@ -53,14 +53,111 @@
   .legend .sub { display: block; font-size: .86rem; color: var(--ink2); font-weight: 400; }
   .legend .amt { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 
+  .illust-card {
+    margin-bottom: 14px;
+    background: linear-gradient(180deg, #dee6e9 0%, #dbe5e7 52%, #d4dee0 100%);
+    border: 1px solid #cbd5d9;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* Stage matches exact 960:840 aspect ratio of donut.webp so % coords stay locked across 360~480px+ */
+  .donut-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 960 / 840;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .donut-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .leader-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .leader-line {
+    fill: none;
+    stroke: rgba(34, 52, 60, 0.56);
+    stroke-width: 3.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .leader-dot {
+    fill: #ffffff;
+    stroke: rgba(34, 52, 60, 0.78);
+    stroke-width: 2.8;
+  }
+
+  .labels-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Direct callout pills: legible >= 12px even at 360px, zero color-matching needed */
+  .callout {
+    position: absolute;
+    display: inline-flex;
+    flex-direction: column;
+    padding: clamp(3px, 0.9vw, 5px) clamp(6px, 1.8vw, 9px);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(34, 62, 74, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    line-height: 1.24;
+  }
+
+  .callout .nm {
+    font-size: clamp(12px, 3.3vw, 13.5px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  .callout .mt {
+    font-size: clamp(12px, 3.05vw, 12.5px);
+    font-weight: 500;
+    color: #535e64;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    margin-top: 1px;
+  }
+
+  .callout.align-center {
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .callout.align-left {
+    transform: translate(0, -50%);
+    text-align: left;
+  }
+
+  .callout.align-right {
+    transform: translate(-100%, -50%);
+    text-align: right;
+  }
+
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
   .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: .82rem; padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity .12s; white-space: nowrap; z-index: 9; }
 
   /* stocks */
-  .pie { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 6px 2px; margin-bottom: 14px; }
-  .pie svg { width: 100%; display: block; }
-  .pie svg path { cursor: pointer; }
-  .pie .pl1 { font-size: 19px; font-weight: 700; fill: #2b2a27; }
-  .pie .pl2 { font-size: 15px; fill: #75716a; }
   .years { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
   .ylg { display: flex; gap: 16px; font-size: .82rem; color: var(--ink2); margin-bottom: 6px; }
   .ylg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
@@ -148,7 +245,97 @@
   <section>
     <h2>국내 주식은 일곱 곳에</h2>
     <p class="desc">반도체에만 몰리지 않도록 은행, 방산, 화장품처럼 서로 다르게 움직이는 곳을 섞었어요. 대기 자금까지 들어가면 국내 주식은 모두 6,815만원이에요.</p>
-    <div class="pie"><svg viewBox="-20 0 600 315" role="img" aria-label="국내 주식 7종목 비중 입체 도넛 차트: KODEX 200 26%, SK하이닉스 15%, KB금융 15%, 한화에어로스페이스 14%, HD현대일렉트릭 10%, 현대모비스 10%, SOL 화장품 ETF 10%"><defs><filter id="pb" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter><linearGradient id="tp0" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6ccda4"/><stop offset="1" stop-color="#50a782"/></linearGradient><linearGradient id="tp1" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd56c"/><stop offset="1" stop-color="#d4ae50"/></linearGradient><linearGradient id="tp2" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7faeee"/><stop offset="1" stop-color="#618bc4"/></linearGradient><linearGradient id="tp3" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fda46f"/><stop offset="1" stop-color="#d28253"/></linearGradient><linearGradient id="tp4" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b599ee"/><stop offset="1" stop-color="#9178c4"/></linearGradient><linearGradient id="tp5" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6cd1df"/><stop offset="1" stop-color="#50aab7"/></linearGradient><linearGradient id="tp6" x1="138" y1="65" x2="422" y2="207" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fc9ebd"/><stop offset="1" stop-color="#d17d98"/></linearGradient></defs><ellipse cx="288" cy="214" rx="145" ry="64" fill="#3d4650" opacity=".22" filter="url(#pb)"/><polygon points="274.6,62.6 278.5,62.5 278.5,99.5 274.6,99.6" fill="#b56c84" stroke="#b56c84" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="270.7,62.8 274.6,62.6 274.6,99.6 270.7,99.8" fill="#b26b82" stroke="#b26b82" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="266.9,63.1 270.7,62.8 270.7,99.8 266.9,100.1" fill="#af697f" stroke="#af697f" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="263.1,63.6 266.9,63.1 266.9,100.1 263.1,100.5" fill="#ac677d" stroke="#ac677d" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="283.6,63.4 287.5,63.4 287.5,100.4 283.6,100.3" fill="#479372" stroke="#479372" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="287.5,63.4 291.4,63.6 291.4,100.6 287.5,100.4" fill="#479574" stroke="#479574" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="291.4,63.6 295.2,64.0 295.2,100.9 291.4,100.6" fill="#489776" stroke="#489776" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="259.4,64.1 263.1,63.6 263.1,100.5 259.4,101.1" fill="#a9657b" stroke="#a9657b" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="295.2,64.0 299.1,64.4 299.1,101.4 295.2,100.9" fill="#499977" stroke="#499977" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="255.6,64.8 259.4,64.1 259.4,101.1 255.6,101.8" fill="#a56378" stroke="#a56378" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="299.1,64.4 302.9,65.0 302.9,102.0 299.1,101.4" fill="#4a9a78" stroke="#4a9a78" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="252.0,65.7 255.6,64.8 255.6,101.8 252.0,102.7" fill="#a26076" stroke="#a26076" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="302.9,65.0 306.6,65.7 306.6,102.7 302.9,102.0" fill="#4b9c79" stroke="#4b9c79" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="306.6,65.7 310.2,66.6 310.2,103.5 306.6,102.7" fill="#4b9d7a" stroke="#4b9d7a" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="248.4,66.6 252.0,65.7 252.0,102.7 248.4,103.6" fill="#9e5e73" stroke="#9e5e73" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="310.2,66.6 313.8,67.5 313.8,104.5 310.2,103.5" fill="#4c9e7b" stroke="#4c9e7b" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="244.9,67.7 248.4,66.6 248.4,103.6 244.9,104.7" fill="#9a5c70" stroke="#9a5c70" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="313.8,67.5 317.3,68.6 317.3,105.6 313.8,104.5" fill="#4c9f7c" stroke="#4c9f7c" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="241.5,68.9 244.9,67.7 244.9,104.7 241.5,105.9" fill="#965a6d" stroke="#965a6d" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="317.3,68.6 320.8,69.8 320.8,106.8 317.3,105.6" fill="#4da07c" stroke="#4da07c" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="238.2,70.2 241.5,68.9 241.5,105.9 238.2,107.2" fill="#92576a" stroke="#92576a" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="320.8,69.8 324.1,71.1 324.1,108.1 320.8,106.8" fill="#4da07d" stroke="#4da07d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="235.1,71.6 238.2,70.2 238.2,107.2 235.1,108.6" fill="#8e5567" stroke="#8e5567" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="324.1,71.1 327.3,72.5 327.3,109.5 324.1,108.1" fill="#4da07d" stroke="#4da07d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="327.3,72.5 330.3,74.1 330.3,111.1 327.3,109.5" fill="#4da17d" stroke="#4da17d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="229.5,74.3 232.6,72.7 232.6,109.7 229.5,111.2" fill="#357078" stroke="#357078" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="330.3,74.1 333.3,75.7 333.3,112.7 330.3,111.1" fill="#4da17d" stroke="#4da17d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="226.6,75.9 229.5,74.3 229.5,111.2 226.6,112.9" fill="#336d75" stroke="#336d75" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="333.3,75.7 336.1,77.4 336.1,114.4 333.3,112.7" fill="#4da07d" stroke="#4da07d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="223.8,77.6 226.6,75.9 226.6,112.9 223.8,114.6" fill="#316971" stroke="#316971" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="336.1,77.4 338.8,79.3 338.8,116.2 336.1,114.4" fill="#4da07d" stroke="#4da07d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="221.1,79.4 223.8,77.6 223.8,114.6 221.1,116.4" fill="#30666d" stroke="#30666d" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="338.8,79.3 341.3,81.2 341.3,118.2 338.8,116.2" fill="#4da07c" stroke="#4da07c" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="218.6,81.3 221.1,79.4 221.1,116.4 218.6,118.3" fill="#2e626a" stroke="#2e626a" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="341.3,81.2 343.6,83.2 343.6,120.1 341.3,118.2" fill="#4c9f7c" stroke="#4c9f7c" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="216.2,83.2 218.6,81.3 218.6,118.3 216.2,120.2" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="343.6,83.2 345.8,85.2 345.8,122.2 343.6,120.1" fill="#4c9e7b" stroke="#4c9e7b" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="214.1,85.3 216.2,83.2 216.2,120.2 214.1,122.3" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="345.8,85.2 347.8,87.4 347.8,124.4 345.8,122.2" fill="#4b9d7a" stroke="#4b9d7a" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="212.0,87.4 214.1,85.3 214.1,122.3 212.0,124.4" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="347.8,87.4 349.7,89.6 349.7,126.6 347.8,124.4" fill="#4b9c79" stroke="#4b9c79" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="210.2,89.6 212.0,87.4 212.0,124.4 210.2,126.6" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="208.5,91.8 210.2,89.6 210.2,126.6 208.5,128.8" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="349.7,89.6 351.3,91.8 351.3,128.8 349.7,126.6" fill="#4a9a78" stroke="#4a9a78" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="207.0,94.1 208.5,91.8 208.5,128.8 207.0,131.1" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="351.3,91.8 352.8,94.2 352.8,131.1 351.3,128.8" fill="#499977" stroke="#499977" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="205.8,96.5 207.0,94.1 207.0,131.1 205.8,133.5" fill="#2e6168" stroke="#2e6168" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="352.8,94.2 354.0,96.5 354.0,133.5 352.8,131.1" fill="#489776" stroke="#489776" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="354.0,96.5 355.1,98.9 355.1,135.9 354.0,133.5" fill="#489574" stroke="#489574" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="203.7,100.7 204.8,98.3 204.8,135.3 203.7,137.7" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="355.1,98.9 356.0,101.4 356.0,138.4 355.1,135.9" fill="#479373" stroke="#479373" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="202.8,103.1 203.7,100.7 203.7,137.7 202.8,140.1" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="356.0,101.4 356.7,103.8 356.7,140.8 356.0,138.4" fill="#459171" stroke="#459171" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="202.1,105.6 202.8,103.1 202.8,140.1 202.1,142.6" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="356.7,103.8 357.1,106.3 357.1,143.3 356.7,140.8" fill="#448e6f" stroke="#448e6f" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="201.6,108.1 202.1,105.6 202.1,142.6 201.6,145.0" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="357.1,106.3 357.4,108.8 357.4,145.8 357.1,143.3" fill="#438c6d" stroke="#438c6d" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="201.3,110.5 201.6,108.1 201.6,145.0 201.3,147.5" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="357.4,108.8 357.5,111.3 357.5,148.3 357.4,145.8" fill="#42896b" stroke="#42896b" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="201.2,113.0 201.3,110.5 201.3,147.5 201.2,150.0" fill="#534570" stroke="#534570" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="235.1,71.6 195.0,36.1 195.0,73.1 235.1,108.6" fill="#e388a5" stroke="#e388a5" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polygon points="205.8,96.5 140.9,82.9 140.9,119.9 205.8,133.5" fill="#56b7c4" stroke="#56b7c4" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="425.6,111.8 425.3,116.6 425.3,153.5 425.6,148.7" fill="#356e56" stroke="#356e56" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="357.3,113.8 425.3,116.6 425.3,153.5 357.3,150.8" fill="#52ab85" stroke="#52ab85" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="133.2,117.8 133.0,113.0 133.0,150.0 133.2,154.8" fill="#856fb4" stroke="#856fb4" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="133.8,122.6 133.2,117.8 133.2,154.8 133.8,159.5" fill="#8770b7" stroke="#8770b7" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="426.0,120.4 425.3,125.1 425.3,162.1 426.0,157.4" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="134.8,127.3 133.8,122.6 133.8,159.5 134.8,164.3" fill="#8972ba" stroke="#8972ba" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="425.3,125.1 424.3,129.9 424.3,166.8 425.3,162.1" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="136.1,132.0 134.8,127.3 134.8,164.3 136.1,169.0" fill="#8b74bc" stroke="#8b74bc" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="424.3,129.9 422.9,134.6 422.9,171.5 424.3,166.8" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="137.9,136.6 136.1,132.0 136.1,169.0 137.9,173.6" fill="#8d75bf" stroke="#8d75bf" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="204.8,127.7 140.0,141.2 140.0,178.2 204.8,164.7" fill="#856fb4" stroke="#856fb4" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="422.9,134.6 421.0,139.2 421.0,176.2 422.9,171.5" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="140.0,141.2 137.9,136.6 137.9,173.6 140.0,178.2" fill="#8f77c1" stroke="#8f77c1" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="421.0,139.2 418.9,143.8 418.9,180.7 421.0,176.2" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="143.9,148.1 141.3,143.4 141.3,180.4 143.9,185.1" fill="#d18253" stroke="#d18253" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="418.9,143.8 416.3,148.2 416.3,185.2 418.9,180.7" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="416.3,148.2 413.4,152.6 413.4,189.6 416.3,185.2" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="147.0,152.8 143.9,148.1 143.9,185.1 147.0,189.7" fill="#d48353" stroke="#d48353" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="413.4,152.6 410.1,156.9 410.1,193.9 413.4,189.6" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="150.4,157.3 147.0,152.8 147.0,189.7 150.4,194.3" fill="#d68454" stroke="#d68454" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="410.1,156.9 406.5,161.1 406.5,198.1 410.1,193.9" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="154.2,161.7 150.4,157.3 150.4,194.3 154.2,198.7" fill="#d78655" stroke="#d78655" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="406.5,161.1 402.6,165.2 402.6,202.1 406.5,198.1" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="158.3,165.9 154.2,161.7 154.2,198.7 158.3,202.9" fill="#d98756" stroke="#d98756" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="402.6,165.2 398.3,169.1 398.3,206.0 402.6,202.1" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="162.8,170.0 158.3,165.9 158.3,202.9 162.8,207.0" fill="#da8756" stroke="#da8756" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="398.3,169.1 393.7,172.8 393.7,209.8 398.3,206.0" fill="#8c7335" stroke="#8c7335" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="167.7,173.9 162.8,170.0 162.8,207.0 167.7,210.9" fill="#db8857" stroke="#db8857" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="323.8,154.7 360.4,191.7 360.4,228.7 323.8,191.7" fill="#e5bc57" stroke="#e5bc57" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="393.7,172.8 388.8,176.4 388.8,213.4 393.7,209.8" fill="#8e7536" stroke="#8e7536" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="172.9,177.7 167.7,173.9 167.7,210.9 172.9,214.7" fill="#dc8957" stroke="#dc8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="388.8,176.4 383.6,179.9 383.6,216.8 388.8,213.4" fill="#937938" stroke="#937938" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="178.4,181.2 172.9,177.7 172.9,214.7 178.4,218.2" fill="#dd8957" stroke="#dd8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="249.2,159.3 224.1,200.1 224.1,237.1 249.2,196.3" fill="#945c3a" stroke="#945c3a" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="383.6,179.9 378.2,183.1 378.2,220.1 383.6,216.8" fill="#977c39" stroke="#977c39" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="184.2,184.6 178.4,181.2 178.4,218.2 184.2,221.6" fill="#dd8957" stroke="#dd8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="378.2,183.1 372.5,186.2 372.5,223.2 378.2,220.1" fill="#9b803b" stroke="#9b803b" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="190.2,187.8 184.2,184.6 184.2,221.6 190.2,224.7" fill="#dd8957" stroke="#dd8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="372.5,186.2 366.5,189.0 366.5,226.0 372.5,223.2" fill="#a0833c" stroke="#a0833c" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="196.6,190.7 190.2,187.8 190.2,224.7 196.6,227.7" fill="#dd8957" stroke="#dd8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="366.5,189.0 360.4,191.7 360.4,228.7 366.5,226.0" fill="#a4873e" stroke="#a4873e" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="203.1,193.4 196.6,190.7 196.6,227.7 203.1,230.4" fill="#dd8957" stroke="#dd8957" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="356.6,193.3 350.2,195.7 350.2,232.7 356.6,230.2" fill="#4d6e9c" stroke="#4d6e9c" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="209.9,195.9 203.1,193.4 203.1,230.4 209.9,232.9" fill="#dc8857" stroke="#dc8857" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="350.2,195.7 343.6,198.0 343.6,234.9 350.2,232.7" fill="#4f719f" stroke="#4f719f" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="216.9,198.1 209.9,195.9 209.9,232.9 216.9,235.1" fill="#db8856" stroke="#db8856" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="343.6,198.0 336.9,200.0 336.9,236.9 343.6,234.9" fill="#5174a3" stroke="#5174a3" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="224.1,200.1 216.9,198.1 216.9,235.1 224.1,237.1" fill="#da8756" stroke="#da8756" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="336.9,200.0 330.0,201.7 330.0,238.7 336.9,236.9" fill="#5276a7" stroke="#5276a7" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="235.2,202.7 228.2,201.1 228.2,238.0 235.2,239.7" fill="#648fca" stroke="#648fca" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="330.0,201.7 322.9,203.3 322.9,240.3 330.0,238.7" fill="#5479aa" stroke="#5479aa" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="242.3,204.1 235.2,202.7 235.2,239.7 242.3,241.1" fill="#638ec9" stroke="#638ec9" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="322.9,203.3 315.8,204.6 315.8,241.6 322.9,240.3" fill="#567bad" stroke="#567bad" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="249.5,205.3 242.3,204.1 242.3,241.1 249.5,242.3" fill="#628dc7" stroke="#628dc7" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="315.8,204.6 308.5,205.7 308.5,242.7 315.8,241.6" fill="#577db1" stroke="#577db1" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="256.8,206.2 249.5,205.3 249.5,242.3 256.8,243.2" fill="#628cc5" stroke="#628cc5" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="308.5,205.7 301.2,206.5 301.2,243.5 308.5,242.7" fill="#597fb4" stroke="#597fb4" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="264.1,206.9 256.8,206.2 256.8,243.2 264.1,243.9" fill="#618ac3" stroke="#618ac3" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="301.2,206.5 293.8,207.1 293.8,244.1 301.2,243.5" fill="#5a82b7" stroke="#5a82b7" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="271.6,207.3 264.1,206.9 264.1,243.9 271.6,244.3" fill="#5f89c1" stroke="#5f89c1" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="293.8,207.1 286.4,207.4 286.4,244.4 293.8,244.1" fill="#5c84ba" stroke="#5c84ba" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="279.0,207.5 271.6,207.3 271.6,244.3 279.0,244.5" fill="#5e87bf" stroke="#5e87bf" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="286.4,207.4 279.0,207.5 279.0,244.5 286.4,244.4" fill="#5d85bc" stroke="#5d85bc" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="283.6,19.6 291.1,19.7 298.6,20.1 306.0,20.7 313.3,21.6 320.6,22.7 327.8,24.1 334.8,25.7 341.7,27.5 348.5,29.6 355.0,31.9 361.4,34.5 367.6,37.2 373.5,40.1 379.1,43.3 384.5,46.6 389.7,50.1 394.5,53.8 399.0,57.6 403.2,61.6 407.1,65.7 410.6,70.0 413.8,74.3 416.6,78.8 419.0,83.3 421.1,87.9 422.8,92.6 424.1,97.4 425.0,102.1 425.5,106.9 425.6,111.8 425.3,116.6 357.3,113.8 357.5,111.3 357.4,108.8 357.1,106.3 356.7,103.8 356.0,101.4 355.1,98.9 354.0,96.5 352.8,94.2 351.3,91.8 349.7,89.6 347.8,87.4 345.8,85.2 343.6,83.2 341.3,81.2 338.8,79.3 336.1,77.4 333.3,75.7 330.3,74.1 327.3,72.5 324.1,71.1 320.8,69.8 317.3,68.6 313.8,67.5 310.2,66.6 306.6,65.7 302.9,65.0 299.1,64.4 295.2,64.0 291.4,63.6 287.5,63.4 283.6,63.4" fill="url(#tp0)" stroke="url(#tp0)" stroke-width=".7" stroke-linejoin="round" data-tip="KODEX 200 26% · 약 1,772만원"/><polygon points="426.0,120.4 425.3,125.1 424.3,129.9 422.9,134.6 421.0,139.2 418.9,143.8 416.3,148.2 413.4,152.6 410.1,156.9 406.5,161.1 402.6,165.2 398.3,169.1 393.7,172.8 388.8,176.4 383.6,179.9 378.2,183.1 372.5,186.2 366.5,189.0 360.4,191.7 323.8,154.7 327.1,153.3 330.1,151.8 333.1,150.2 335.9,148.6 338.6,146.8 341.2,144.9 343.6,142.9 345.8,140.9 347.8,138.8 349.7,136.6 351.4,134.4 352.9,132.1 354.3,129.8 355.4,127.4 356.3,125.0 357.1,122.6 357.6,120.1 358.0,117.6" fill="url(#tp1)" stroke="url(#tp1)" stroke-width=".7" stroke-linejoin="round" data-tip="SK하이닉스 15% · 약 1,022만원"/><polygon points="356.6,193.3 350.2,195.7 343.6,198.0 336.9,200.0 330.0,201.7 322.9,203.3 315.8,204.6 308.5,205.7 301.2,206.5 293.8,207.1 286.4,207.4 279.0,207.5 271.6,207.3 264.1,206.9 256.8,206.2 249.5,205.3 242.3,204.1 235.2,202.7 228.2,201.1 253.3,160.3 256.9,161.2 260.6,161.9 264.4,162.5 268.2,163.0 272.0,163.3 275.8,163.6 279.7,163.7 283.6,163.6 287.4,163.4 291.3,163.2 295.1,162.7 298.8,162.2 302.5,161.5 306.2,160.7 309.8,159.8 313.3,158.7 316.7,157.5 320.0,156.3" fill="url(#tp2)" stroke="url(#tp2)" stroke-width=".7" stroke-linejoin="round" data-tip="KB금융 15% · 약 1,022만원"/><polygon points="224.1,200.1 216.9,198.1 209.9,195.9 203.1,193.4 196.6,190.7 190.2,187.8 184.2,184.6 178.4,181.2 172.9,177.7 167.7,173.9 162.8,170.0 158.3,165.9 154.2,161.7 150.4,157.3 147.0,152.8 143.9,148.1 141.3,143.4 206.2,129.9 207.5,132.3 209.1,134.7 210.9,137.1 212.8,139.4 215.0,141.6 217.3,143.7 219.9,145.7 222.5,147.7 225.4,149.5 228.4,151.3 231.6,152.9 234.9,154.5 238.3,155.9 241.8,157.1 245.5,158.3 249.2,159.3" fill="url(#tp3)" stroke="url(#tp3)" stroke-width=".7" stroke-linejoin="round" data-tip="한화에어로스페이스 14% · 약 954만원"/><polygon points="140.0,141.2 137.9,136.6 136.1,132.0 134.8,127.3 133.8,122.6 133.2,117.8 133.0,113.0 133.2,108.2 133.8,103.5 134.8,98.7 136.1,94.0 137.9,89.4 140.0,84.8 204.8,98.3 203.7,100.7 202.8,103.1 202.1,105.6 201.6,108.1 201.3,110.5 201.2,113.0 201.3,115.5 201.6,118.0 202.1,120.4 202.8,122.9 203.7,125.3 204.8,127.7" fill="url(#tp4)" stroke="url(#tp4)" stroke-width=".7" stroke-linejoin="round" data-tip="HD현대일렉트릭 10% · 약 682만원"/><polygon points="140.9,82.9 143.4,78.4 146.3,74.0 149.5,69.7 153.0,65.5 156.9,61.4 161.1,57.5 165.6,53.7 170.5,50.1 175.6,46.6 181.0,43.3 186.6,40.2 192.5,37.3 232.6,72.7 229.5,74.3 226.6,75.9 223.8,77.6 221.1,79.4 218.6,81.3 216.2,83.2 214.1,85.3 212.0,87.4 210.2,89.6 208.5,91.8 207.0,94.1 205.8,96.5" fill="url(#tp5)" stroke="url(#tp5)" stroke-width=".7" stroke-linejoin="round" data-tip="현대모비스 10% · 약 682만원"/><polygon points="195.0,36.1 201.1,33.4 207.5,30.9 214.0,28.6 220.7,26.6 227.6,24.8 234.6,23.2 241.7,21.8 248.9,20.7 256.3,19.8 263.6,19.2 271.0,18.8 278.5,18.7 278.5,62.5 274.6,62.6 270.7,62.8 266.9,63.1 263.1,63.6 259.4,64.1 255.6,64.8 252.0,65.7 248.4,66.6 244.9,67.7 241.5,68.9 238.2,70.2 235.1,71.6" fill="url(#tp6)" stroke="url(#tp6)" stroke-width=".7" stroke-linejoin="round" data-tip="SOL 화장품 ETF 10% · 약 682만원"/><polyline points="362.3,63.3 395.4,43.3 456.0,43.3" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="362.3" cy="63.3" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="460.0" y="39.3" text-anchor="start" class="pl1">KODEX 200</text><text x="460.0" y="60.3" text-anchor="start" class="pl2">26% · 1,772만</text><polyline points="377.2,150.0 416.3,201.8 456.0,201.8" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="377.2" cy="150.0" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="460.0" y="197.8" text-anchor="start" class="pl1">하이닉스</text><text x="460.0" y="218.8" text-anchor="start" class="pl2">15% · 1,022만</text><polyline points="290.6,185.3 294.9,251.3 456.0,257.8" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="290.6" cy="185.3" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="460.0" y="253.8" text-anchor="start" class="pl1">KB금융</text><text x="460.0" y="274.8" text-anchor="start" class="pl2">15% · 1,022만</text><polyline points="245.1,44.0 231.1,16.2 104.0,24.0" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="245.1" cy="44.0" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="100.0" y="20.0" text-anchor="end" class="pl1">화장품 ETF</text><text x="100.0" y="41.0" text-anchor="end" class="pl2">10% · 682만</text><polyline points="188.7,70.4 151.9,53.2 104.0,80.0" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="188.7" cy="70.4" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="100.0" y="76.0" text-anchor="end" class="pl1">현대모비스</text><text x="100.0" y="97.0" text-anchor="end" class="pl2">10% · 682만</text><polyline points="167.1,113.0 121.7,150.0 104.0,150.0" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="167.1" cy="113.0" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="100.0" y="146.0" text-anchor="end" class="pl1">현대일렉트릭</text><text x="100.0" y="167.0" text-anchor="end" class="pl2">10% · 682만</text><polyline points="197.7,162.7 164.6,219.7 104.0,219.7" fill="none" stroke="#5f5a52" stroke-opacity=".75" stroke-width="1.2"/><circle cx="197.7" cy="162.7" r="3.5" fill="#fff" stroke="#5f5a52" stroke-opacity=".55" stroke-width=".8"/><text x="100.0" y="215.7" text-anchor="end" class="pl1">한화에어로</text><text x="100.0" y="236.7" text-anchor="end" class="pl2">14% · 954만</text></svg></div>
+    <div class="illust-card">
+    <div class="donut-stage">
+      <img
+        class="donut-img"
+        src="img/donut.webp"
+        width="960"
+        height="840"
+        decoding="async"
+        alt="국내 주식 7종목 비중 3D 반투명 오팔 유리 도넛 차트"
+      >
+
+      <!-- Leader lines in 960x840 image coordinate space (dots strictly on frosted glass top faces, clear of floor reflection) -->
+      <svg class="leader-svg" viewBox="0 0 960 840" aria-hidden="true">
+        <!-- 현대일렉트릭 (보라 10%): top-center-left -->
+        <polyline class="leader-line" points="389,235 356,128 306,64" />
+        <circle class="leader-dot" cx="389" cy="235" r="7.5" />
+
+        <!-- 현대모비스 (청록 10%): top-center-right -->
+        <polyline class="leader-line" points="526,225 554,128 586,64" />
+        <circle class="leader-dot" cx="526" cy="225" r="7.5" />
+
+        <!-- 한화에어로 (주황 14%): upper-left -->
+        <polyline class="leader-line" points="267,295 210,188 130,188" />
+        <circle class="leader-dot" cx="267" cy="295" r="7.5" />
+
+        <!-- 화장품 ETF (분홍 10%): upper-right (dead-center on pink opal glass top face) -->
+        <polyline class="leader-line" points="614,240 696,188 840,188" />
+        <circle class="leader-dot" cx="614" cy="240" r="7.5" />
+
+        <!-- KB금융 (파랑 15%): lower-mid-left -->
+        <polyline class="leader-line" points="268,425 212,518 130,518" />
+        <circle class="leader-dot" cx="268" cy="425" r="7.5" />
+
+        <!-- 하이닉스 (노랑 15%): bottom-left -->
+        <polyline class="leader-line" points="456,524 364,760 210,760" />
+        <circle class="leader-dot" cx="456" cy="524" r="7.5" />
+
+        <!-- KODEX 200 (초록 26%): bottom-right (pointing cleanly into the towering front emerald glass top face) -->
+        <polyline class="leader-line" points="694,400 756,760 800,760" />
+        <circle class="leader-dot" cx="694" cy="400" r="7.5" />
+      </svg>
+
+      <!-- HTML labels positioned in exact % of the 960x840 image -->
+      <div class="labels-overlay" aria-hidden="true">
+        <div class="callout align-center" style="left: 30.8%; top: 7.2%;">
+          <span class="nm">현대일렉트릭</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-center" style="left: 61.0%; top: 7.2%;">
+          <span class="nm">현대모비스</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 1.8%; top: 22.4%;">
+          <span class="nm">한화에어로</span>
+          <span class="mt">14% · 954만</span>
+        </div>
+
+        <div class="callout align-right" style="left: 98.2%; top: 22.4%;">
+          <span class="nm">화장품 ETF</span>
+          <span class="mt">10% · 682만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 1.8%; top: 61.8%;">
+          <span class="nm">KB금융</span>
+          <span class="mt">15% · 1,022만</span>
+        </div>
+
+        <div class="callout align-left" style="left: 3.5%; top: 90.5%;">
+          <span class="nm">하이닉스</span>
+          <span class="mt">15% · 1,022만</span>
+        </div>
+
+        <div class="callout align-right" style="left: 96.5%; top: 90.5%;">
+          <span class="nm">KODEX 200</span>
+          <span class="mt">26% · 1,772만</span>
+        </div>
+      </div>
+
+      <ul class="sr-only">
+        <li>KODEX 200: 26%, 1,772만</li>
+        <li>하이닉스: 15%, 1,022만</li>
+        <li>KB금융: 15%, 1,022만</li>
+        <li>한화에어로: 14%, 954만</li>
+        <li>현대일렉트릭: 10%, 682만</li>
+        <li>현대모비스: 10%, 682만</li>
+        <li>화장품 ETF: 10%, 682만</li>
+      </ul>
+    </div>
+  </div>
     <div class="stocks">
       <div class="stock"><div class="top"><span class="nm">KODEX 200<span class="what">코스피 200개 묶음</span></span><span class="pct">26%</span></div><div class="meter"><i style="width:100%;background:#7fc8a9"></i></div><p>시장 전체를 한 번에 사는 바탕이에요. 종목 하나가 잘못돼도 전체가 크게 흔들리지 않아서, 나머지 종목이 틀렸을 때 계좌를 받쳐 줘요. 코스피가 고점보다 40% 넘게 내려와 있어서 지금부터 3년을 보면 되돌림 여지도 있어요.</p><p class="sub">다만 안에 반도체가 절반쯤 들어 있어요. 그래서 반도체 합산 비중에 포함해서 따져요. 코스피가 많이 떨어지면 나눠 사기로 한 몫을 앞당겨 더 담아요.</p></div>
       <div class="stock"><div class="top"><span class="nm">SK하이닉스<span class="what">메모리 반도체</span></span><span class="pct">15%</span></div><div class="meter"><i style="width:57.7%;background:#f2d27a"></i></div><p>AI 서버에 들어가는 메모리를 만드는 회사라, 이번 계획에서 수익을 가장 크게 노리는 종목이에요. 2027년까지 수요가 이어질 거라고 보는 분야예요.</p><p class="sub">대신 최근 1년 동안 고점에서 65%까지 내려간 적이 있을 만큼 오르내림이 커요. 그래서 15%(약 1,020만원, 8주 안팎)까지만 담고, 반도체 합산이 55%를 넘으면 더 사지 않아요.</p></div>
