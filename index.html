@@ -61,6 +61,21 @@
   .pie svg path { cursor: pointer; }
   .pie .pl1 { font-size: 19px; font-weight: 700; fill: #2b2a27; }
   .pie .pl2 { font-size: 15px; fill: #75716a; }
+  .years { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .ylg { display: flex; gap: 16px; font-size: .82rem; color: var(--ink2); margin-bottom: 6px; }
+  .ylg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .yr { padding: 12px 0; border-top: 1px solid var(--line); }
+  .yr:first-of-type { border-top: 0; }
+  .yh { display: flex; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+  .yh span { font-size: .8rem; color: var(--ink3); }
+  .yb { min-width: 0; display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+  .yb i { display: block; height: 14px; border-radius: 0 4px 4px 0; cursor: pointer; flex: none; }
+  .yb em { font-style: normal; font-weight: 700; font-size: .92rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .yb em.lo { font-weight: 500; color: var(--ink2); }
+  .yb small { font-weight: 500; color: var(--ink3); margin-left: 4px; }
+  i.inv { background: #0e8160; } i.loan { background: #b8b2a7; }
+  .ynote { margin: 14px 0 0; padding-left: 18px; color: var(--ink2); font-size: .88rem; }
+  .ynote li { margin: 4px 0; }
   .stocks { display: flex; flex-direction: column; gap: 10px; }
   .stock { background: var(--paper); border-radius: 16px; padding: 18px 18px 16px; border: 1px solid var(--line); }
   .stock .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -166,6 +181,28 @@
       <li><div class="when">6월</div><div class="what2">나눠 사기 마무리</div></li>
       <li><div class="when">7월 27일 전</div><div class="what2">대출 일부 상환 여부 최종 결정</div></li>
       <li><div class="when">12월</div><div class="what2">첫 비중 조정</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1년, 2년, 3년 뒤엔 얼마나</h2>
+    <p class="desc">8,815만원을 이 계획대로 굴렸을 때 기대하는 수익이에요. 같은 돈으로 대출을 갚았을 때 아끼는 이자와 나란히 놓았어요.</p>
+    <div class="years">
+      <div class="ylg"><span><i class="inv"></i>이 계획</span><span><i class="loan"></i>대출을 갚았다면</span></div>
+      <div class="yr"><div class="yh"><b>1년 뒤</b><span>2027년 12월</span></div>
+        <div class="yb"><i class="inv" style="width:16.2%" data-tip="이 계획 · 약 +571만원 (+6.5%)"></i><em>+571만원 <small>+6.5%</small></em></div>
+        <div class="yb"><i class="loan" style="width:11.8%" data-tip="대출을 갚았다면 · 약 +414만원 (+4.7%)"></i><em class="lo">+414만원 <small>+4.7%</small></em></div></div>
+      <div class="yr"><div class="yh"><b>2년 뒤</b><span>2028년 12월</span></div>
+        <div class="yb"><i class="inv" style="width:33.5%" data-tip="이 계획 · 약 +1,181만원 (+13.4%)"></i><em>+1,181만원 <small>+13.4%</small></em></div>
+        <div class="yb"><i class="loan" style="width:24.0%" data-tip="대출을 갚았다면 · 약 +847만원 (+9.6%)"></i><em class="lo">+847만원 <small>+9.6%</small></em></div></div>
+      <div class="yr"><div class="yh"><b>3년 뒤</b><span>2029년 12월</span></div>
+        <div class="yb"><i class="inv" style="width:52.1%" data-tip="이 계획 · 약 +1,833만원 (+20.8%)"></i><em>+1,833만원 <small>+20.8%</small></em></div>
+        <div class="yb"><i class="loan" style="width:37.0%" data-tip="대출을 갚았다면 · 약 +1,300만원 (+14.7%)"></i><em class="lo">+1,300만원 <small>+14.7%</small></em></div></div>
+    </div>
+    <ul class="ynote">
+      <li>해마다 같은 속도로 오른다고 보고 3년 기대값(국내 +23%, 미국 +15% 세후, CMA +8%)을 나눈 값이에요. 실제로는 해마다 크게 오르내려요.</li>
+      <li>첫해는 6월까지 나눠 사기 때문에 실제로는 이보다 조금 낮을 수 있어요.</li>
+      <li>나쁜 경우(국내 -35%와 미국 침체가 겹칠 때)엔 3년 뒤에도 약 2,600만원 손실일 수 있어요. 대출 상환 쪽은 확정이지만 갚은 돈을 다시 꺼낼 수 없어요.</li>
     </ul>
   </section>
 
