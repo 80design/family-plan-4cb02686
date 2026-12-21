@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국내 주식은 일곱 곳에 — 3D 도넛 비교 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --paper: #ffffff;
+    --ink: #2b2a27;
+    --ink2: #75716a;
+    --line: #ebe7df;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: clamp(28px, 7vw, 52px) clamp(14px, 4.2vw, 22px) 48px;
+  }
+
+  h1 {
+    font-size: clamp(1.25rem, 5.2vw, 1.4rem);
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .desc {
+    margin: 0 0 18px;
+    font-size: clamp(0.88rem, 3.6vw, 0.95rem);
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .chart-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 4px 0;
+    overflow: hidden;
+  }
+
+  .chart-stage {
+    position: relative;
+    width: 100%;
+    height: 272px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .chart-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .leader-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .labels-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .slice-label {
+    position: absolute;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    line-height: 1.24;
+  }
+
+  .slice-label.left {
+    text-align: right;
+  }
+
+  .slice-label.right {
+    text-align: left;
+  }
+
+  .slice-label .lbl-name {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+  }
+
+  .slice-label .lbl-meta {
+    display: block;
+    font-weight: 500;
+    color: var(--ink2);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    margin-top: 1px;
+  }
+
+  /* Fallback when WebGL is unavailable */
+  .fallback-list {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 10px 16px;
+  }
+
+  .chart-card.is-fallback .chart-stage {
+    display: none;
+  }
+
+  .chart-card.is-fallback .fallback-list {
+    display: block;
+  }
+
+  .fallback-list li {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fallback-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .fallback-list .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .fallback-list .fb-name {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .fallback-list .fb-sub {
+    font-size: 0.86rem;
+    color: var(--ink2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slice-label {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>국내 주식은 일곱 곳에</h1>
+  <p class="desc">대기 자금까지 들어가면 국내 주식은 모두 6,815만원이에요.</p>
+
+  <div class="chart-card" id="chartCard">
+    <div class="chart-stage" id="chartStage" role="img" aria-label="국내 주식 7종목 비중 3D 도넛 차트: KODEX 200 26% 1,772만, 하이닉스 15% 1,022만, KB금융 15% 1,022만, 한화에어로 14% 954만, 현대일렉트릭 10% 682만, 현대모비스 10% 682만, 화장품 ETF 10% 682만">
+      <svg class="leader-svg" id="leaderSvg" aria-hidden="true"></svg>
+      <div class="labels-layer" id="labelsLayer" aria-hidden="true"></div>
+    </div>
+
+    <ul class="fallback-list" id="fallbackList" aria-label="국내 주식 7종목 비중 목록">
+      <li><span class="swatch" style="background:#5cbf95"></span><span class="fb-name">KODEX 200</span><span class="fb-sub">26% · 1,772만</span></li>
+      <li><span class="swatch" style="background:#f2c75c"></span><span class="fb-name">하이닉스</span><span class="fb-sub">15% · 1,022만</span></li>
+      <li><span class="swatch" style="background:#6f9fe0"></span><span class="fb-name">KB금융</span><span class="fb-sub">15% · 1,022만</span></li>
+      <li><span class="swatch" style="background:#f0955f"></span><span class="fb-name">한화에어로</span><span class="fb-sub">14% · 954만</span></li>
+      <li><span class="swatch" style="background:#a68ae0"></span><span class="fb-name">현대일렉트릭</span><span class="fb-sub">10% · 682만</span></li>
+      <li><span class="swatch" style="background:#5cc3d1"></span><span class="fb-name">현대모비스</span><span class="fb-sub">10% · 682만</span></li>
+      <li><span class="swatch" style="background:#ef8fae"></span><span class="fb-name">화장품 ETF</span><span class="fb-sub">10% · 682만</span></li>
+    </ul>
+  </div>
+</main>
+
+<noscript>
+  <style>
+    .chart-card .chart-stage { display: none; }
+    .chart-card .fallback-list { display: block; }
+  </style>
+</noscript>
+
+<script>
+  (function () {
+    const card = document.getElementById('chartCard');
+    function supportsWebGL() {
+      try {
+        const c = document.createElement('canvas');
+        return !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+      } catch (e) {
+        return false;
+      }
+    }
+    if (!supportsWebGL()) {
+      card.classList.add('is-fallback');
+    } else {
+      // Safety net: if CDN module fails to boot within 5s, show fallback list
+      window.__agyChartTimeout = setTimeout(function () {
+        if (!window.__agyChartReady) {
+          card.classList.add('is-fallback');
+        }
+      }, 5000);
+    }
+  })();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const DATA = [
+  { full: 'KODEX 200',       label: 'KODEX 200',  pct: 26, amount: '1,772만', color: '#5cbf95' },
+  { full: 'SK하이닉스',       label: '하이닉스',     pct: 15, amount: '1,022만', color: '#f2c75c' },
+  { full: 'KB금융',          label: 'KB금융',       pct: 15, amount: '1,022만', color: '#6f9fe0' },
+  { full: '한화에어로스페이스', label: '한화에어로',   pct: 14, amount: '954만',   color: '#f0955f' },
+  { full: 'HD현대일렉트릭',   label: '현대일렉트릭', pct: 10, amount: '682만',   color: '#a68ae0' },
+  { full: '현대모비스',       label: '현대모비스',   pct: 10, amount: '682만',   color: '#5cc3d1' },
+  { full: 'SOL 화장품 ETF',  label: '화장품 ETF',   pct: 10, amount: '682만',   color: '#ef8fae' },
+];
+
+const card = document.getElementById('chartCard');
+const stage = document.getElementById('chartStage');
+const leaderSvg = document.getElementById('leaderSvg');
+const labelsLayer = document.getElementById('labelsLayer');
+
+function showFallback() {
+  clearTimeout(window.__agyChartTimeout);
+  card.classList.add('is-fallback');
+}
+
+// Compute clockwise angles starting from 12 o'clock (phi = 0)
+let cursor = 0;
+const slices = DATA.map((d) => {
+  const span = (d.pct / 100) * Math.PI * 2;
+  const startPhi = cursor;
+  const endPhi = cursor + span;
+  const midPhi = cursor + span * 0.5;
+  cursor = endPhi;
+  return { ...d, startPhi, endPhi, midPhi, span };
+});
+
+// Donut geometry dimensions (all equal height)
+const R_OUT = 1.62;
+const R_IN = 0.72;
+const BODY_DEPTH = 0.54;
+const BEVEL_THICKNESS = 0.062;
+const BEVEL_SIZE = 0.044;
+const GAP_HALF = 0.032; // crisp visible seam gap (~0.064 world units) revealing radial cross-sections
+const TOTAL_HEIGHT = BODY_DEPTH + BEVEL_THICKNESS * 2;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance',
+  });
+} catch (err) {
+  showFallback();
+  throw err;
+}
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.94;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+
+// Weak perspective camera looking down ~40° from above
+const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 45);
+const CAM_ELEV_DEG = 40.0;
+const CAM_ELEV = THREE.MathUtils.degToRad(CAM_ELEV_DEG);
+const LOOK_TARGET = new THREE.Vector3(0, TOTAL_HEIGHT * 0.35, 0.0);
+
+// Studio softbox environment map: neutral mid-light dome with crisp studio softboxes
+// so rounded matte bevels catch refined highlights without washing out top colors
+function createStudioEnv(glRenderer) {
+  const pmrem = new THREE.PMREMGenerator(glRenderer);
+  pmrem.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0xcfd5de);
+
+  // Overhead studio softbox
+  const topBox = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+  );
+  topBox.position.set(-1.5, 7.2, 1.5);
+  topBox.lookAt(0, 0, 0);
+  envScene.add(topBox);
+
+  // Left-front key softbox for gentle bevel sheen
+  const keyBox = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.5, 6),
+    new THREE.MeshBasicMaterial({ color: 0xfffef8, side: THREE.DoubleSide })
+  );
+  keyBox.position.set(-7.5, 5.2, 5.5);
+  keyBox.lookAt(0, 0, 0);
+  envScene.add(keyBox);
+
+  // Clean cool-white fill panel on the right
+  const fillBox = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 5.5),
+    new THREE.MeshBasicMaterial({ color: 0xeef4ff, side: THREE.DoubleSide })
+  );
+  fillBox.position.set(8, 3.2, 1.5);
+  fillBox.lookAt(0, 0, 0);
+  envScene.add(fillBox);
+
+  // Crisp back-rim strip to illuminate curved rear bevels & inner hole rim
+  const rimBox = new THREE.Mesh(
+    new THREE.PlaneGeometry(11, 3.2),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+  );
+  rimBox.position.set(0.5, 4.6, -7.2);
+  rimBox.lookAt(0, 0, 0);
+  envScene.add(rimBox);
+
+  // Clean light-neutral studio floor bounce
+  const floorBounce = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.MeshBasicMaterial({ color: 0xf4f2ee, side: THREE.DoubleSide })
+  );
+  floorBounce.position.set(0, -3.5, 0);
+  floorBounce.rotation.x = -Math.PI / 2;
+  envScene.add(floorBounce);
+
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return envRT.texture;
+}
+
+scene.environment = createStudioEnv(renderer);
+
+// Balanced Studio Lighting Rig — sculptural depth with pure, non-muddy shadows
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0xf2f0ec, 0.62);
+hemiLight.position.set(0, 8, 0);
+scene.add(hemiLight);
+
+// Main sculpting key light (shapes the 3D bevels and curved walls cleanly)
+const keyLight = new THREE.DirectionalLight(0xfffdfa, 1.02);
+keyLight.position.set(-3.4, 5.2, 3.8);
+scene.add(keyLight);
+
+// Soft overhead-left shadow caster so real self-shadowing in gaps/hole stays tight & silky
+const shadowKeyLight = new THREE.DirectionalLight(0xffffff, 0.18);
+shadowKeyLight.position.set(-1.1, 7.6, 1.8);
+shadowKeyLight.castShadow = true;
+shadowKeyLight.shadow.mapSize.set(2048, 2048);
+shadowKeyLight.shadow.camera.near = 1.0;
+shadowKeyLight.shadow.camera.far = 16.0;
+const shadowBound = 2.6;
+shadowKeyLight.shadow.camera.left = -shadowBound;
+shadowKeyLight.shadow.camera.right = shadowBound;
+shadowKeyLight.shadow.camera.top = shadowBound;
+shadowKeyLight.shadow.camera.bottom = -shadowBound;
+shadowKeyLight.shadow.bias = -0.00035;
+shadowKeyLight.shadow.normalBias = 0.015;
+shadowKeyLight.shadow.radius = 6.5;
+scene.add(shadowKeyLight);
+
+const fillLight = new THREE.DirectionalLight(0xeef4ff, 0.42);
+fillLight.position.set(4.8, 3.2, 1.5);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.50);
+rimLight.position.set(0.8, 4.2, -5.2);
+scene.add(rimLight);
+
+// Subtle real shadow catcher tucked tightly beneath the donut
+const shadowFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(10, 10),
+  new THREE.ShadowMaterial({ color: 0x364054, opacity: 0.055 })
+);
+shadowFloor.rotation.x = -Math.PI / 2;
+shadowFloor.position.y = 0.0;
+shadowFloor.receiveShadow = true;
+scene.add(shadowFloor);
+
+// Procedural velvety multi-layer contact & studio softbox shadow right under the donut
+function createContactShadowTexture() {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const cx = size / 2;
+  const cy = size / 2;
+  const worldSpan = 5.6;
+  const toPx = (w) => (w / worldSpan) * size;
+
+  const rOutPx = toPx(R_OUT + BEVEL_SIZE);
+  const rInPx = toPx(R_IN - BEVEL_SIZE);
+
+  // 1) Wide ultra-soft ambient softbox shadow gently offset opposite the key light
+  ctx.save();
+  ctx.filter = 'blur(34px)';
+  ctx.fillStyle = 'rgba(42, 50, 66, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx + toPx(0.16), cy - toPx(0.11), rOutPx * 1.04, 0, Math.PI * 2);
+  ctx.arc(cx + toPx(0.16), cy - toPx(0.11), rInPx * 0.80, 0, Math.PI * 2, true);
+  ctx.fill();
+  ctx.restore();
+
+  // 2) Medium velvety penumbra beneath the donut ring
+  ctx.save();
+  ctx.filter = 'blur(15px)';
+  ctx.fillStyle = 'rgba(38, 46, 62, 0.20)';
+  ctx.beginPath();
+  ctx.arc(cx + toPx(0.06), cy - toPx(0.04), rOutPx * 1.00, 0, Math.PI * 2);
+  ctx.arc(cx + toPx(0.06), cy - toPx(0.04), rInPx * 0.94, 0, Math.PI * 2, true);
+  ctx.fill();
+  ctx.restore();
+
+  // 3) Crisp contact occlusion right under each slice, letting faint light peek through seam gaps
+  ctx.save();
+  ctx.filter = 'blur(4.5px)';
+  ctx.fillStyle = 'rgba(34, 42, 56, 0.18)';
+  for (const s of slices) {
+    const a0 = s.startPhi - Math.PI / 2 + 0.036;
+    const a1 = s.endPhi - Math.PI / 2 - 0.036;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rOutPx * 0.985, a0, a1, false);
+    ctx.arc(cx, cy, rInPx * 1.03, a1, a0, true);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 4) Soft interior ambient occlusion pool inside the center hole
+  const holeGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rInPx * 1.08);
+  holeGrad.addColorStop(0, 'rgba(42, 50, 66, 0.035)');
+  holeGrad.addColorStop(0.65, 'rgba(42, 50, 66, 0.085)');
+  holeGrad.addColorStop(1, 'rgba(42, 50, 66, 0.0)');
+  ctx.fillStyle = holeGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, rInPx * 1.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const contactShadowPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(5.6, 5.6),
+  new THREE.MeshBasicMaterial({
+    map: createContactShadowTexture(),
+    transparent: true,
+    depthWrite: false,
+    opacity: 0.96,
+  })
+);
+contactShadowPlane.rotation.x = -Math.PI / 2;
+contactShadowPlane.position.y = 0.002;
+scene.add(contactShadowPlane);
+
+// Build beveled slice geometry with constant-width parallel seam gaps & subtle vertex AO
+function buildSliceGeometry(startPhi, endPhi) {
+  const inset = BEVEL_SIZE + GAP_HALF;
+
+  const dOut = Math.asin(Math.min(0.95, inset / R_OUT));
+  const dIn = Math.asin(Math.min(0.95, inset / R_IN));
+
+  const alphaOutStart = Math.PI / 2 - (startPhi + dOut);
+  const alphaOutEnd = Math.PI / 2 - (endPhi - dOut);
+  const alphaInStart = Math.PI / 2 - (startPhi + dIn);
+  const alphaInEnd = Math.PI / 2 - (endPhi - dIn);
+
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, R_OUT, alphaOutEnd, alphaOutStart, false);
+  shape.lineTo(R_IN * Math.cos(alphaInStart), R_IN * Math.sin(alphaInStart));
+  shape.absarc(0, 0, R_IN, alphaInStart, alphaInEnd, true);
+  shape.closePath();
+
+  const extrudeSettings = {
+    depth: BODY_DEPTH,
+    bevelEnabled: true,
+    bevelThickness: BEVEL_THICKNESS,
+    bevelSize: BEVEL_SIZE,
+    bevelOffset: 0,
+    bevelSegments: 8,
+    curveSegments: 56,
+  };
+
+  const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+  geo.translate(0, 0, BEVEL_THICKNESS);
+  geo.rotateX(-Math.PI / 2);
+  geo.computeVertexNormals();
+
+  // Compute smooth procedural AO in vertex colors (inner hole + radial seam gaps + floor rim)
+  const pos = geo.attributes.position;
+  const nrm = geo.attributes.normal;
+  const colors = new Float32Array(pos.count * 3);
+
+  const nStartX = Math.cos(startPhi);
+  const nStartZ = Math.sin(startPhi);
+  const nEndX = -Math.cos(endPhi);
+  const nEndZ = -Math.sin(endPhi);
+
+  const rInActual = R_IN - BEVEL_SIZE;
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const ny = nrm.getY(i);
+
+    const hNorm = THREE.MathUtils.clamp(y / TOTAL_HEIGHT, 0, 1);
+    const r = Math.hypot(x, z);
+
+    let ao = 1.0;
+
+    // 1) Inner-hole cavity AO (subtle darkening down inside the hole)
+    if (r < rInActual + 0.16) {
+      const holeProximity = 1.0 - THREE.MathUtils.clamp((r - rInActual) / 0.16, 0, 1);
+      const holeDepth = 1.0 - THREE.MathUtils.smoothstep(hNorm, 0.04, 0.94);
+      const wallWeight = 1.0 - THREE.MathUtils.clamp(ny, 0, 1);
+      ao -= holeProximity * holeDepth * (0.14 + 0.08 * wallWeight);
+    }
+
+    // 2) Inter-slice seam cavity AO on the radial cut faces
+    const distStart = x * nStartX + z * nStartZ;
+    const distEnd = x * nEndX + z * nEndZ;
+    const minSeamDist = Math.min(distStart, distEnd);
+    if (minSeamDist < GAP_HALF + 0.095) {
+      const seamProximity = 1.0 - THREE.MathUtils.clamp((minSeamDist - GAP_HALF) / 0.095, 0, 1);
+      const seamDepth = 1.0 - THREE.MathUtils.smoothstep(hNorm, 0.05, 0.92);
+      const sideFactor = 1.0 - THREE.MathUtils.clamp(ny, 0, 1) * 0.88;
+      ao -= seamProximity * seamDepth * sideFactor * 0.16;
+    }
+
+    // 3) Gentle floor-contact occlusion near y = 0
+    const floorOcc = (1.0 - THREE.MathUtils.smoothstep(hNorm, 0.0, 0.25)) * 0.07;
+    ao -= floorOcc;
+
+    ao = THREE.MathUtils.clamp(ao, 0.74, 1.0);
+    colors[i * 3] = ao;
+    colors[i * 3 + 1] = ao;
+    colors[i * 3 + 2] = ao;
+  }
+
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return geo;
+}
+
+const donutGroup = new THREE.Group();
+scene.add(donutGroup);
+
+// Build slice meshes with clean silky-matte studio material
+slices.forEach((s) => {
+  const geo = buildSliceGeometry(s.startPhi, s.endPhi);
+  const baseColor = new THREE.Color(s.color);
+
+  // Subtle pure-hue bounce keeps yellow/coral/mint shadows crisp instead of muddy olive/brown
+  const bounceColor = baseColor.clone();
+  const hsl = {};
+  bounceColor.getHSL(hsl);
+  bounceColor.setHSL(hsl.h, Math.min(1, hsl.s * 1.12), Math.min(0.75, hsl.l * 0.92));
+
+  const mat = new THREE.MeshStandardMaterial({
+    color: baseColor,
+    vertexColors: true,
+    roughness: 0.56,
+    metalness: 0.0,
+    envMapIntensity: 0.44,
+    emissive: bounceColor,
+    emissiveIntensity: 0.055,
+  });
+
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  donutGroup.add(mesh);
+});
+
+// Create HTML label DOM nodes once
+const labelEls = slices.map((s) => {
+  const side = Math.sin(s.midPhi) >= 0 ? 'right' : 'left';
+  const el = document.createElement('div');
+  el.className = `slice-label ${side}`;
+  el.innerHTML = `<span class="lbl-name">${s.label}</span><span class="lbl-meta">${s.pct}% · ${s.amount}</span>`;
+  labelsLayer.appendChild(el);
+  return { slice: s, side, el };
+});
+
+function projectToStage(vec3, width, height) {
+  const v = vec3.clone().project(camera);
+  return {
+    x: (v.x * 0.5 + 0.5) * width,
+    y: (-v.y * 0.5 + 0.5) * height,
+  };
+}
+
+// Resolve overlapping vertical label slots symmetrically within [minY, maxY]
+function relaxVerticalSlots(items, minGap, minY, maxY) {
+  if (!items.length) return;
+  items.sort((a, b) => a.y - b.y);
+
+  // Clamp initial positions
+  for (const item of items) {
+    item.y = Math.max(minY, Math.min(maxY, item.y));
+  }
+
+  // Forward pass: enforce minimum spacing downward
+  for (let i = 1; i < items.length; i++) {
+    if (items[i].y - items[i - 1].y < minGap) {
+      items[i].y = items[i - 1].y + minGap;
+    }
+  }
+
+  // Push back upward if bottom overflowed
+  const overflowBottom = items[items.length - 1].y - maxY;
+  if (overflowBottom > 0) {
+    items[items.length - 1].y = maxY;
+    for (let i = items.length - 2; i >= 0; i--) {
+      if (items[i + 1].y - items[i].y < minGap) {
+        items[i].y = items[i + 1].y - minGap;
+      }
+    }
+  }
+
+  // Final guard at top
+  if (items[0].y < minY) {
+    const shift = minY - items[0].y;
+    for (const item of items) {
+      item.y += shift;
+    }
+  }
+}
+
+let currentWidth = 0;
+let currentHeight = 0;
+
+function layoutAndRender() {
+  const rect = stage.getBoundingClientRect();
+  const width = Math.max(280, Math.round(rect.width));
+
+  // Responsive typography & vertical stage sizing for mobile (360–480px) up to desktop
+  const t = THREE.MathUtils.clamp((width - 320) / (500 - 320), 0, 1);
+  const nameFontPx = THREE.MathUtils.lerp(11.5, 14.0, t);
+  const metaFontPx = THREE.MathUtils.lerp(10.0, 12.0, t);
+  const padX = Math.round(THREE.MathUtils.lerp(10, 18, t));
+  const height = Math.round(THREE.MathUtils.lerp(246, 312, t));
+
+  if (height !== currentHeight) {
+    stage.style.height = `${height}px`;
+  }
+  currentWidth = width;
+  currentHeight = height;
+
+  // Apply font sizes first so we can measure real text widths
+  for (const item of labelEls) {
+    item.el.querySelector('.lbl-name').style.fontSize = `${nameFontPx.toFixed(2)}px`;
+    item.el.querySelector('.lbl-meta').style.fontSize = `${metaFontPx.toFixed(2)}px`;
+  }
+
+  let maxLeftW = 0;
+  let maxRightW = 0;
+  let maxLabelH = 0;
+  for (const item of labelEls) {
+    const r = item.el.getBoundingClientRect();
+    maxLabelH = Math.max(maxLabelH, r.height);
+    if (item.side === 'left') maxLeftW = Math.max(maxLeftW, r.width);
+    else maxRightW = Math.max(maxRightW, r.width);
+  }
+
+  // Horizontal safe zone for the donut between left and right label columns
+  const labelGapToDonut = THREE.MathUtils.lerp(13, 22, t);
+  const leftZoneEnd = padX + maxLeftW + labelGapToDonut;
+  const rightZoneStart = width - padX - maxRightW - labelGapToDonut;
+  const availDonutW = Math.max(124, rightZoneStart - leftZoneEnd);
+  const availDonutH = height - 34;
+
+  // Desired projected pixel width of the donut outer diameter
+  const donutOuterDiamWorld = (R_OUT + BEVEL_SIZE) * 2;
+  const targetDonutPxW = Math.min(availDonutW * 0.98, availDonutH * 1.52);
+
+  // Compute exact camera distance so donut projected width == targetDonutPxW
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+
+  const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+  const hFovTan = Math.tan(vFovRad / 2) * camera.aspect;
+  const fracW = targetDonutPxW / width;
+  const camDist = (donutOuterDiamWorld * 0.5) / (fracW * hFovTan);
+
+  // Subtle horizontal centering inside the asymmetric left/right label space
+  const desiredCenterPxX = (leftZoneEnd + rightZoneStart) * 0.5;
+  const centerOffsetPx = desiredCenterPxX - width * 0.5;
+  const worldPerPx = donutOuterDiamWorld / targetDonutPxW;
+  const targetShiftX = -centerOffsetPx * worldPerPx;
+
+  camera.position.set(
+    targetShiftX,
+    LOOK_TARGET.y + camDist * Math.sin(CAM_ELEV),
+    LOOK_TARGET.z + camDist * Math.cos(CAM_ELEV)
+  );
+  camera.lookAt(targetShiftX, LOOK_TARGET.y, LOOK_TARGET.z);
+  camera.updateMatrixWorld();
+
+  renderer.setSize(width, height, false);
+  renderer.render(scene, camera);
+
+  // Compute 3D->2D projected anchor points and elbow points
+  const rAnchor = R_IN + (R_OUT - R_IN) * 0.58;
+  const rElbow = R_OUT + 0.30;
+
+  const leftItems = [];
+  const rightItems = [];
+
+  for (const item of labelEls) {
+    const phi = item.slice.midPhi;
+    const anchor3D = new THREE.Vector3(
+      rAnchor * Math.sin(phi),
+      TOTAL_HEIGHT,
+      -rAnchor * Math.cos(phi)
+    );
+    const elbow3D = new THREE.Vector3(
+      rElbow * Math.sin(phi),
+      TOTAL_HEIGHT * 0.72,
+      -rElbow * Math.cos(phi)
+    );
+
+    const a2 = projectToStage(anchor3D, width, height);
+    const e2 = projectToStage(elbow3D, width, height);
+
+    let desiredY = e2.y;
+    const cosPhi = Math.cos(phi);
+    if (cosPhi > 0.72) desiredY -= 14;
+    if (cosPhi < -0.72) desiredY += 16;
+
+    const entry = {
+      ...item,
+      ax: a2.x,
+      ay: a2.y,
+      ex: e2.x,
+      ey: e2.y,
+      y: desiredY,
+    };
+
+    if (item.side === 'left') leftItems.push(entry);
+    else rightItems.push(entry);
+  }
+
+  const labelPadTop = Math.max(22, maxLabelH * 0.58 + 6);
+  const labelPadBottom = Math.max(22, maxLabelH * 0.58 + 6);
+  const minSlotGap = Math.max(maxLabelH + 10, THREE.MathUtils.lerp(42, 52, t));
+
+  relaxVerticalSlots(leftItems, minSlotGap, labelPadTop, height - labelPadBottom);
+  relaxVerticalSlots(rightItems, minSlotGap, labelPadTop, height - labelPadBottom);
+
+  // Render crisp SVG leader lines & position HTML labels
+  leaderSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  const svgParts = [];
+
+  const leftTextEdge = padX + maxLeftW;
+  const rightTextEdge = width - padX - maxRightW;
+  const textToLineGap = THREE.MathUtils.lerp(6, 9, t);
+
+  const allItems = [...leftItems, ...rightItems];
+  for (const it of allItems) {
+    const ly = it.y;
+    let tx, kx;
+
+    if (it.side === 'left') {
+      it.el.style.left = `${padX}px`;
+      it.el.style.right = 'auto';
+      it.el.style.width = `${Math.ceil(maxLeftW)}px`;
+      it.el.style.top = `${ly}px`;
+
+      tx = leftTextEdge + textToLineGap;
+      const dy = Math.abs(ly - it.ay);
+      const naturalKnee = it.ax - Math.max(10, Math.min(26, dy * 0.65 + 8));
+      kx = Math.max(tx + 6, Math.min(naturalKnee, it.ex));
+      if (kx > it.ax - 4) kx = Math.max(tx + 4, it.ax - 8);
+    } else {
+      it.el.style.left = `${Math.floor(rightTextEdge)}px`;
+      it.el.style.right = 'auto';
+      it.el.style.width = `${Math.ceil(maxRightW)}px`;
+      it.el.style.top = `${ly}px`;
+
+      tx = rightTextEdge - textToLineGap;
+      const dy = Math.abs(ly - it.ay);
+      const naturalKnee = it.ax + Math.max(10, Math.min(26, dy * 0.65 + 8));
+      kx = Math.min(tx - 6, Math.max(naturalKnee, it.ex));
+      if (kx < it.ax + 4) kx = Math.min(tx - 4, it.ax + 8);
+    }
+
+    const isBottomCenter = it.slice.midPhi > Math.PI * 0.85 && it.slice.midPhi < Math.PI * 1.15;
+    if (isBottomCenter && it.side === 'right') {
+      kx = Math.min(tx - 10, it.ax + Math.max(14, Math.abs(ly - it.ay) * 0.5));
+    }
+
+    svgParts.push(
+      `<polyline points="${it.ax.toFixed(1)},${it.ay.toFixed(1)} ${kx.toFixed(1)},${ly.toFixed(1)} ${tx.toFixed(1)},${ly.toFixed(1)}" fill="none" stroke="#6f6a62" stroke-opacity="0.62" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="2.8" fill="#ffffff" stroke="#6f6a62" stroke-opacity="0.72" stroke-width="1.15"/>`
+    );
+  }
+
+  leaderSvg.innerHTML = svgParts.join('');
+}
+
+// Brief, clean entrance animation (static thereafter; honors reduced motion & background tabs)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function runEntrance() {
+  window.__agyChartReady = true;
+  clearTimeout(window.__agyChartTimeout);
+
+  if (prefersReducedMotion || document.hidden) {
+    donutGroup.scale.set(1, 1, 1);
+    donutGroup.position.y = 0;
+    contactShadowPlane.material.opacity = 0.96;
+    layoutAndRender();
+    return;
+  }
+
+  const duration = 380;
+  const start = performance.now();
+
+  function tick(now) {
+    const raw = Math.min(1, (now - start) / duration);
+    const ease = 1 - Math.pow(1 - raw, 3);
+    const s = 0.94 + 0.06 * ease;
+    donutGroup.scale.set(s, 0.86 + 0.14 * ease, s);
+    donutGroup.position.y = (1 - ease) * 0.06;
+    contactShadowPlane.material.opacity = 0.96 * ease;
+
+    if (raw === 0 || currentWidth === 0) {
+      layoutAndRender();
+    } else {
+      renderer.render(scene, camera);
+    }
+
+    if (raw < 1 && !document.hidden) {
+      requestAnimationFrame(tick);
+    } else {
+      donutGroup.scale.set(1, 1, 1);
+      donutGroup.position.y = 0;
+      contactShadowPlane.material.opacity = 0.96;
+      layoutAndRender();
+    }
+  }
+
+  layoutAndRender();
+  requestAnimationFrame(tick);
+}
+
+// Re-layout cleanly once Pretendard font finishes loading and on resize
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (window.__agyChartReady) layoutAndRender();
+  });
+}
+
+let resizeTimer = null;
+const ro = new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (window.__agyChartReady) layoutAndRender();
+  }, 40);
+});
+ro.observe(stage);
+
+runEntrance();
+</script>
+</body>
+</html>
