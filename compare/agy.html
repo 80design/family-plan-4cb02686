@@ -5,22 +5,27 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국내 주식은 일곱 곳에 — 3D 도넛 비교 시안</title>
+<title>국내 주식은 일곱 곳에 — 3D 일러스트 시안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
   }
 }
 </script>
 <style>
   :root {
     --bg: #faf8f4;
-    --paper: #ffffff;
     --ink: #2b2a27;
-    --ink2: #75716a;
-    --line: #ebe7df;
+    --ink2: #5d676d;
+    --ink-page-sub: #75716a;
+    --card-top: #e2eff3;
+    --card-mid: #d9eaef;
+    --card-bot: #d2e4ea;
+    --card-border: #cde0e6;
+    --divider: rgba(58, 92, 106, 0.11);
   }
 
   * {
@@ -37,16 +42,16 @@
     color: var(--ink);
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.6;
     letter-spacing: -0.015em;
     word-break: keep-all;
     -webkit-font-smoothing: antialiased;
   }
 
   main {
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
-    padding: clamp(28px, 7vw, 52px) clamp(14px, 4.2vw, 22px) 48px;
+    padding: clamp(26px, 6.5vw, 48px) clamp(14px, 4.2vw, 22px) 48px;
   }
 
   h1 {
@@ -60,132 +65,111 @@
 
   .desc {
     margin: 0 0 18px;
-    font-size: clamp(0.88rem, 3.6vw, 0.95rem);
-    color: var(--ink2);
+    font-size: clamp(0.88rem, 3.6vw, 0.94rem);
+    color: var(--ink-page-sub);
     line-height: 1.55;
   }
 
-  .chart-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
+  .illust-card {
+    background: linear-gradient(180deg, var(--card-top) 0%, var(--card-mid) 62%, var(--card-bot) 100%);
+    border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 4px 0;
     overflow: hidden;
   }
 
-  .chart-stage {
+  .stage-wrap {
     position: relative;
     width: 100%;
-    height: 272px;
+    aspect-ratio: 4 / 3.3;
+    min-height: 235px;
+    max-height: 380px;
     user-select: none;
     -webkit-user-select: none;
   }
 
-  .chart-stage canvas {
+  .stage-wrap canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  .leader-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
     pointer-events: none;
-    overflow: visible;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
   }
 
-  .labels-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+  .illust-card.is-fallback .stage-wrap {
+    display: none;
   }
 
-  .slice-label {
-    position: absolute;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    line-height: 1.24;
+  .legend-panel {
+    padding: 4px clamp(16px, 4.8vw, 24px) clamp(18px, 5vw, 24px);
   }
 
-  .slice-label.left {
-    text-align: right;
+  .illust-card.is-fallback .legend-panel {
+    padding-top: 18px;
   }
 
-  .slice-label.right {
-    text-align: left;
+  .legend-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 0 0 14px;
   }
 
-  .slice-label .lbl-name {
+  .illust-card.is-fallback .legend-divider {
+    display: none;
+  }
+
+  .legend-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 14px;
+  }
+
+  .legend-item {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr);
+    column-gap: 9px;
+    align-items: start;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 4px;
+    box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(42, 70, 82, 0.14);
+  }
+
+  .legend-text {
+    min-width: 0;
+  }
+
+  .legend-name {
     display: block;
+    font-size: clamp(0.84rem, 3.5vw, 0.92rem);
     font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    letter-spacing: -0.025em;
   }
 
-  .slice-label .lbl-meta {
+  .legend-meta {
     display: block;
+    font-size: clamp(0.76rem, 3.1vw, 0.82rem);
     font-weight: 500;
+    line-height: 1.35;
     color: var(--ink2);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.015em;
     margin-top: 1px;
   }
 
-  /* Fallback when WebGL is unavailable */
-  .fallback-list {
-    display: none;
-    list-style: none;
-    margin: 0;
-    padding: 10px 16px;
-  }
-
-  .chart-card.is-fallback .chart-stage {
-    display: none;
-  }
-
-  .chart-card.is-fallback .fallback-list {
-    display: block;
-  }
-
-  .fallback-list li {
-    display: grid;
-    grid-template-columns: 12px 1fr auto;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .fallback-list li:last-child {
-    border-bottom: 0;
-  }
-
-  .fallback-list .swatch {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-  }
-
-  .fallback-list .fb-name {
-    font-weight: 700;
-    font-size: 0.94rem;
-    color: var(--ink);
-  }
-
-  .fallback-list .fb-sub {
-    font-size: 0.86rem;
-    color: var(--ink2);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .slice-label {
-      transition: none;
+  @media (max-width: 319px) {
+    .legend-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
@@ -195,34 +179,77 @@
   <h1>국내 주식은 일곱 곳에</h1>
   <p class="desc">대기 자금까지 들어가면 국내 주식은 모두 6,815만원이에요.</p>
 
-  <div class="chart-card" id="chartCard">
-    <div class="chart-stage" id="chartStage" role="img" aria-label="국내 주식 7종목 비중 3D 도넛 차트: KODEX 200 26% 1,772만, 하이닉스 15% 1,022만, KB금융 15% 1,022만, 한화에어로 14% 954만, 현대일렉트릭 10% 682만, 현대모비스 10% 682만, 화장품 ETF 10% 682만">
-      <svg class="leader-svg" id="leaderSvg" aria-hidden="true"></svg>
-      <div class="labels-layer" id="labelsLayer" aria-hidden="true"></div>
-    </div>
+  <div class="illust-card" id="illustCard">
+    <div class="stage-wrap" id="stageWrap" role="img" aria-label="국내 주식 7종목 비중 3D 클레이 도넛 일러스트: KODEX 200 26%, 하이닉스 15%, KB금융 15%, 한화에어로 14%, 현대일렉트릭 10%, 현대모비스 10%, 화장품 ETF 10%"></div>
 
-    <ul class="fallback-list" id="fallbackList" aria-label="국내 주식 7종목 비중 목록">
-      <li><span class="swatch" style="background:#5cbf95"></span><span class="fb-name">KODEX 200</span><span class="fb-sub">26% · 1,772만</span></li>
-      <li><span class="swatch" style="background:#f2c75c"></span><span class="fb-name">하이닉스</span><span class="fb-sub">15% · 1,022만</span></li>
-      <li><span class="swatch" style="background:#6f9fe0"></span><span class="fb-name">KB금융</span><span class="fb-sub">15% · 1,022만</span></li>
-      <li><span class="swatch" style="background:#f0955f"></span><span class="fb-name">한화에어로</span><span class="fb-sub">14% · 954만</span></li>
-      <li><span class="swatch" style="background:#a68ae0"></span><span class="fb-name">현대일렉트릭</span><span class="fb-sub">10% · 682만</span></li>
-      <li><span class="swatch" style="background:#5cc3d1"></span><span class="fb-name">현대모비스</span><span class="fb-sub">10% · 682만</span></li>
-      <li><span class="swatch" style="background:#ef8fae"></span><span class="fb-name">화장품 ETF</span><span class="fb-sub">10% · 682만</span></li>
-    </ul>
+    <div class="legend-panel">
+      <div class="legend-divider" aria-hidden="true"></div>
+      <ul class="legend-grid" aria-label="국내 주식 7종목 비중 목록">
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#43bc84"></span>
+          <span class="legend-text">
+            <span class="legend-name">KODEX 200</span>
+            <span class="legend-meta">26% · 1,772만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#f6c445"></span>
+          <span class="legend-text">
+            <span class="legend-name">하이닉스</span>
+            <span class="legend-meta">15% · 1,022만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#538ee6"></span>
+          <span class="legend-text">
+            <span class="legend-name">KB금융</span>
+            <span class="legend-meta">15% · 1,022만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#f27c4a"></span>
+          <span class="legend-text">
+            <span class="legend-name">한화에어로</span>
+            <span class="legend-meta">14% · 954만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#9674e2"></span>
+          <span class="legend-text">
+            <span class="legend-name">현대일렉트릭</span>
+            <span class="legend-meta">10% · 682만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#38b8ce"></span>
+          <span class="legend-text">
+            <span class="legend-name">현대모비스</span>
+            <span class="legend-meta">10% · 682만</span>
+          </span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot" style="background:#ef769e"></span>
+          <span class="legend-text">
+            <span class="legend-name">화장품 ETF</span>
+            <span class="legend-meta">10% · 682만</span>
+          </span>
+        </li>
+      </ul>
+    </div>
   </div>
 </main>
 
 <noscript>
   <style>
-    .chart-card .chart-stage { display: none; }
-    .chart-card .fallback-list { display: block; }
+    .illust-card .stage-wrap,
+    .illust-card .legend-divider { display: none; }
+    .illust-card .legend-panel { padding-top: 18px; }
   </style>
 </noscript>
 
 <script>
   (function () {
-    const card = document.getElementById('chartCard');
+    const card = document.getElementById('illustCard');
     function supportsWebGL() {
       try {
         const c = document.createElement('canvas');
@@ -234,36 +261,39 @@
     if (!supportsWebGL()) {
       card.classList.add('is-fallback');
     } else {
-      // Safety net: if CDN module fails to boot within 5s, show fallback list
-      window.__agyChartTimeout = setTimeout(function () {
-        if (!window.__agyChartReady) {
+      window.__agyIllustTimeout = setTimeout(function () {
+        if (!window.__agyIllustReady) {
           card.classList.add('is-fallback');
         }
-      }, 5000);
+      }, 6000);
     }
   })();
 </script>
 
 <script type="module">
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+// Data clockwise from 12 o'clock, ordered heights by share (max-min spread 24%)
+// Vibrant yet soft matte-clay palette preserving exact color families and order
 const DATA = [
-  { full: 'KODEX 200',       label: 'KODEX 200',  pct: 26, amount: '1,772만', color: '#5cbf95' },
-  { full: 'SK하이닉스',       label: '하이닉스',     pct: 15, amount: '1,022만', color: '#f2c75c' },
-  { full: 'KB금융',          label: 'KB금융',       pct: 15, amount: '1,022만', color: '#6f9fe0' },
-  { full: '한화에어로스페이스', label: '한화에어로',   pct: 14, amount: '954만',   color: '#f0955f' },
-  { full: 'HD현대일렉트릭',   label: '현대일렉트릭', pct: 10, amount: '682만',   color: '#a68ae0' },
-  { full: '현대모비스',       label: '현대모비스',   pct: 10, amount: '682만',   color: '#5cc3d1' },
-  { full: 'SOL 화장품 ETF',  label: '화장품 ETF',   pct: 10, amount: '682만',   color: '#ef8fae' },
+  { label: 'KODEX 200',  pct: 26, amount: '1,772만', color: '#43bc84', hScale: 1.00 }, // 초록 (가장 높음)
+  { label: '하이닉스',     pct: 15, amount: '1,022만', color: '#f6c445', hScale: 0.90 }, // 노랑
+  { label: 'KB금융',       pct: 15, amount: '1,022만', color: '#538ee6', hScale: 0.885 }, // 파랑
+  { label: '한화에어로',   pct: 14, amount: '954만',   color: '#f27c4a', hScale: 0.835 }, // 주황
+  { label: '현대일렉트릭', pct: 10, amount: '682만',   color: '#9674e2', hScale: 0.77 }, // 보라
+  { label: '현대모비스',   pct: 10, amount: '682만',   color: '#38b8ce', hScale: 0.76 }, // 청록
+  { label: '화장품 ETF',   pct: 10, amount: '682만',   color: '#ef769e', hScale: 0.76 }, // 분홍 (가장 낮음)
 ];
 
-const card = document.getElementById('chartCard');
-const stage = document.getElementById('chartStage');
-const leaderSvg = document.getElementById('leaderSvg');
-const labelsLayer = document.getElementById('labelsLayer');
+const card = document.getElementById('illustCard');
+const stageWrap = document.getElementById('stageWrap');
 
 function showFallback() {
-  clearTimeout(window.__agyChartTimeout);
+  clearTimeout(window.__agyIllustTimeout);
   card.classList.add('is-fallback');
 }
 
@@ -278,20 +308,27 @@ const slices = DATA.map((d) => {
   return { ...d, startPhi, endPhi, midPhi, span };
 });
 
-// Donut geometry dimensions (all equal height)
-const R_OUT = 1.62;
-const R_IN = 0.72;
-const BODY_DEPTH = 0.54;
-const BEVEL_THICKNESS = 0.062;
-const BEVEL_SIZE = 0.044;
-const GAP_HALF = 0.032; // crisp visible seam gap (~0.064 world units) revealing radial cross-sections
-const TOTAL_HEIGHT = BODY_DEPTH + BEVEL_THICKNESS * 2;
+// Sculptural Freepik matte-clay donut proportions
+// R_OUT = 1.65, R_IN = 0.82 (~49.7% of R_OUT), MAX_HEIGHT = 0.73 (~44.2% of R_OUT)
+const R_OUT = 1.65;
+const R_IN = 0.82;
+const MAX_HEIGHT = 0.73;
+const BEVEL_THICKNESS = 0.072;
+const BEVEL_SIZE = 0.054;
+const GAP_HALF = 0.008; // ultra-tight seam gap so slices nearly touch like the reference
+const FLOAT_Y = 0.36;   // clearly floating above studio floor for wide airy shadow
+const DONUT_YAW = THREE.MathUtils.degToRad(-15); // subtle yaw so stepped cliffs face camera attractively
+
+// Compute actual world heights per slice
+slices.forEach((s) => {
+  s.height = MAX_HEIGHT * s.hScale;
+});
 
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({
     antialias: true,
-    alpha: true,
+    alpha: false,
     powerPreference: 'high-performance',
   });
 } catch (err) {
@@ -299,130 +336,137 @@ try {
   throw err;
 }
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(dpr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 0.94;
+renderer.toneMappingExposure = 1.00;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-stage.prepend(renderer.domElement);
+stageWrap.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 
-// Weak perspective camera looking down ~40° from above
-const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 45);
-const CAM_ELEV_DEG = 40.0;
-const CAM_ELEV = THREE.MathUtils.degToRad(CAM_ELEV_DEG);
-const LOOK_TARGET = new THREE.Vector3(0, TOTAL_HEIGHT * 0.35, 0.0);
+// Subtle vertical gradient pale sky-blue backdrop matching card CSS (#e2eff3 -> #d9eaef)
+function createBackdropTexture() {
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0.0, '#e3f0f4');
+  grad.addColorStop(0.62, '#dcecf1');
+  grad.addColorStop(1.0, '#d7e8ee');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 16, 512);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+scene.background = createBackdropTexture();
 
-// Studio softbox environment map: neutral mid-light dome with crisp studio softboxes
-// so rounded matte bevels catch refined highlights without washing out top colors
-function createStudioEnv(glRenderer) {
+// Perspective camera at ~28° elevation, FOV 33° for genuine 3D illustration perspective
+// LOOK_TARGET sits slightly below donut center so the floating shadow underneath has breathing room
+const camera = new THREE.PerspectiveCamera(33, 4 / 3.3, 0.1, 40);
+const CAM_ELEV = THREE.MathUtils.degToRad(28.0);
+const LOOK_TARGET = new THREE.Vector3(0, FLOAT_Y + MAX_HEIGHT * 0.24, 0.04);
+
+// Sky-blue studio softbox PMREM environment
+// Matches the #dcebef backdrop so sky-blue fill wraps side walls and crisp softboxes kiss the fillet bevels
+function createClayStudioEnv(glRenderer) {
   const pmrem = new THREE.PMREMGenerator(glRenderer);
   pmrem.compileEquirectangularShader();
 
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0xcfd5de);
+  envScene.background = new THREE.Color(0xc5dee7);
 
-  // Overhead studio softbox
-  const topBox = new THREE.Mesh(
+  // Primary overhead-left softbox (creates the thin luminous highlight along top fillet edges)
+  const keySoftbox = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.0, 5.5),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+  );
+  keySoftbox.position.set(-4.2, 7.6, 3.6);
+  keySoftbox.lookAt(0, 0, 0);
+  envScene.add(keySoftbox);
+
+  // Broad upper overhead diffuser for smooth matte crown sheen
+  const topSoftbox = new THREE.Mesh(
     new THREE.PlaneGeometry(10, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xf4fbff, side: THREE.DoubleSide })
   );
-  topBox.position.set(-1.5, 7.2, 1.5);
-  topBox.lookAt(0, 0, 0);
-  envScene.add(topBox);
+  topSoftbox.position.set(0.4, 8.2, 0.2);
+  topSoftbox.lookAt(0, 0, 0);
+  envScene.add(topSoftbox);
 
-  // Left-front key softbox for gentle bevel sheen
-  const keyBox = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.5, 6),
-    new THREE.MeshBasicMaterial({ color: 0xfffef8, side: THREE.DoubleSide })
+  // Pale sky-blue side fill reflector (right side) so shadow sides pick up airy backdrop bounce
+  const rightReflector = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 6.5),
+    new THREE.MeshBasicMaterial({ color: 0xd0e9f2, side: THREE.DoubleSide })
   );
-  keyBox.position.set(-7.5, 5.2, 5.5);
-  keyBox.lookAt(0, 0, 0);
-  envScene.add(keyBox);
+  rightReflector.position.set(8.4, 2.6, 1.4);
+  rightReflector.lookAt(0, 0, 0);
+  envScene.add(rightReflector);
 
-  // Clean cool-white fill panel on the right
-  const fillBox = new THREE.Mesh(
-    new THREE.PlaneGeometry(8, 5.5),
-    new THREE.MeshBasicMaterial({ color: 0xeef4ff, side: THREE.DoubleSide })
+  // Delicate back-rim light strip to kiss rear rounded edges & hole rim
+  const backRim = new THREE.Mesh(
+    new THREE.PlaneGeometry(12, 3.0),
+    new THREE.MeshBasicMaterial({ color: 0xfaffff, side: THREE.DoubleSide })
   );
-  fillBox.position.set(8, 3.2, 1.5);
-  fillBox.lookAt(0, 0, 0);
-  envScene.add(fillBox);
+  backRim.position.set(1.2, 5.2, -7.2);
+  backRim.lookAt(0, 0, 0);
+  envScene.add(backRim);
 
-  // Crisp back-rim strip to illuminate curved rear bevels & inner hole rim
-  const rimBox = new THREE.Mesh(
-    new THREE.PlaneGeometry(11, 3.2),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
-  );
-  rimBox.position.set(0.5, 4.6, -7.2);
-  rimBox.lookAt(0, 0, 0);
-  envScene.add(rimBox);
-
-  // Clean light-neutral studio floor bounce
+  // Sky-blue floor bounce under the floating donut
   const floorBounce = new THREE.Mesh(
-    new THREE.PlaneGeometry(24, 24),
-    new THREE.MeshBasicMaterial({ color: 0xf4f2ee, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(26, 26),
+    new THREE.MeshBasicMaterial({ color: 0xc2dde8, side: THREE.DoubleSide })
   );
   floorBounce.position.set(0, -3.5, 0);
   floorBounce.rotation.x = -Math.PI / 2;
   envScene.add(floorBounce);
 
-  const envRT = pmrem.fromScene(envScene, 0.04);
+  const envRT = pmrem.fromScene(envScene, 0.036);
   pmrem.dispose();
   return envRT.texture;
 }
 
-scene.environment = createStudioEnv(renderer);
+scene.environment = createClayStudioEnv(renderer);
 
-// Balanced Studio Lighting Rig — sculptural depth with pure, non-muddy shadows
-const hemiLight = new THREE.HemisphereLight(0xffffff, 0xf2f0ec, 0.62);
+// Studio Lighting Rig synced to the pale sky-blue environment
+const hemiLight = new THREE.HemisphereLight(0xf8fdff, 0xbad9e5, 0.64);
 hemiLight.position.set(0, 8, 0);
 scene.add(hemiLight);
 
-// Main sculpting key light (shapes the 3D bevels and curved walls cleanly)
-const keyLight = new THREE.DirectionalLight(0xfffdfa, 1.02);
-keyLight.position.set(-3.4, 5.2, 3.8);
+// Overhead-left sculpting key light: brightens top faces & catches thin fillet highlights
+// while letting front/right vertical walls drop into rich, deeper saturated clay shading
+const keyLight = new THREE.DirectionalLight(0xfffefa, 1.48);
+keyLight.position.set(-3.8, 7.6, 2.1);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1.0;
+keyLight.shadow.camera.far = 18.0;
+const sBound = 2.8;
+keyLight.shadow.camera.left = -sBound;
+keyLight.shadow.camera.right = sBound;
+keyLight.shadow.camera.top = sBound;
+keyLight.shadow.camera.bottom = -sBound;
+keyLight.shadow.bias = -0.0003;
+keyLight.shadow.normalBias = 0.018;
+keyLight.shadow.radius = 6.0;
 scene.add(keyLight);
 
-// Soft overhead-left shadow caster so real self-shadowing in gaps/hole stays tight & silky
-const shadowKeyLight = new THREE.DirectionalLight(0xffffff, 0.18);
-shadowKeyLight.position.set(-1.1, 7.6, 1.8);
-shadowKeyLight.castShadow = true;
-shadowKeyLight.shadow.mapSize.set(2048, 2048);
-shadowKeyLight.shadow.camera.near = 1.0;
-shadowKeyLight.shadow.camera.far = 16.0;
-const shadowBound = 2.6;
-shadowKeyLight.shadow.camera.left = -shadowBound;
-shadowKeyLight.shadow.camera.right = shadowBound;
-shadowKeyLight.shadow.camera.top = shadowBound;
-shadowKeyLight.shadow.camera.bottom = -shadowBound;
-shadowKeyLight.shadow.bias = -0.00035;
-shadowKeyLight.shadow.normalBias = 0.015;
-shadowKeyLight.shadow.radius = 6.5;
-scene.add(shadowKeyLight);
-
-const fillLight = new THREE.DirectionalLight(0xeef4ff, 0.42);
-fillLight.position.set(4.8, 3.2, 1.5);
+// Gentle pale sky-blue fill from right-front so shadows breathe with backdrop color
+const fillLight = new THREE.DirectionalLight(0xcfe9f4, 0.40);
+fillLight.position.set(5.4, 2.2, 2.6);
 scene.add(fillLight);
 
-const rimLight = new THREE.DirectionalLight(0xffffff, 0.50);
-rimLight.position.set(0.8, 4.2, -5.2);
+// Crisp upper-back rim light for thin top-bevel highlights
+const rimLight = new THREE.DirectionalLight(0xf4fcff, 0.62);
+rimLight.position.set(2.0, 5.4, -5.6);
 scene.add(rimLight);
 
-// Subtle real shadow catcher tucked tightly beneath the donut
-const shadowFloor = new THREE.Mesh(
-  new THREE.PlaneGeometry(10, 10),
-  new THREE.ShadowMaterial({ color: 0x364054, opacity: 0.055 })
-);
-shadowFloor.rotation.x = -Math.PI / 2;
-shadowFloor.position.y = 0.0;
-shadowFloor.receiveShadow = true;
-scene.add(shadowFloor);
-
-// Procedural velvety multi-layer contact & studio softbox shadow right under the donut
-function createContactShadowTexture() {
+// Wide, ultra-soft, sky-blue-tinted shadow plane underneath the floating donut
+function createFloatingShadowTexture() {
   const size = 512;
   const c = document.createElement('canvas');
   c.width = size;
@@ -430,55 +474,47 @@ function createContactShadowTexture() {
   const ctx = c.getContext('2d');
   const cx = size / 2;
   const cy = size / 2;
-  const worldSpan = 5.6;
+  const worldSpan = 7.6;
   const toPx = (w) => (w / worldSpan) * size;
 
   const rOutPx = toPx(R_OUT + BEVEL_SIZE);
   const rInPx = toPx(R_IN - BEVEL_SIZE);
 
-  // 1) Wide ultra-soft ambient softbox shadow gently offset opposite the key light
+  // Subtle shift opposite keyLight (+x, slightly +z so soft floating shadow peeks clearly under front rim)
+  const offX = toPx(0.22);
+  const offY = toPx(0.14);
+
+  // 1) Very wide airy sky-teal ambient shadow pool (unmistakable floating softness)
   ctx.save();
-  ctx.filter = 'blur(34px)';
-  ctx.fillStyle = 'rgba(42, 50, 66, 0.22)';
+  ctx.filter = 'blur(42px)';
+  ctx.fillStyle = 'rgba(70, 118, 138, 0.36)';
   ctx.beginPath();
-  ctx.arc(cx + toPx(0.16), cy - toPx(0.11), rOutPx * 1.04, 0, Math.PI * 2);
-  ctx.arc(cx + toPx(0.16), cy - toPx(0.11), rInPx * 0.80, 0, Math.PI * 2, true);
+  ctx.arc(cx + offX * 1.05, cy + offY * 1.05, rOutPx * 1.12, 0, Math.PI * 2);
+  ctx.arc(cx + offX * 1.05, cy + offY * 1.05, rInPx * 0.45, 0, Math.PI * 2, true);
   ctx.fill();
   ctx.restore();
 
-  // 2) Medium velvety penumbra beneath the donut ring
+  // 2) Core soft shadow ring directly beneath the floating clay body
   ctx.save();
-  ctx.filter = 'blur(15px)';
-  ctx.fillStyle = 'rgba(38, 46, 62, 0.20)';
+  ctx.filter = 'blur(22px)';
+  ctx.fillStyle = 'rgba(56, 104, 126, 0.28)';
   ctx.beginPath();
-  ctx.arc(cx + toPx(0.06), cy - toPx(0.04), rOutPx * 1.00, 0, Math.PI * 2);
-  ctx.arc(cx + toPx(0.06), cy - toPx(0.04), rInPx * 0.94, 0, Math.PI * 2, true);
+  ctx.arc(cx + offX * 0.6, cy + offY * 0.6, rOutPx * 0.99, 0, Math.PI * 2);
+  ctx.arc(cx + offX * 0.6, cy + offY * 0.6, rInPx * 0.72, 0, Math.PI * 2, true);
   ctx.fill();
   ctx.restore();
 
-  // 3) Crisp contact occlusion right under each slice, letting faint light peek through seam gaps
-  ctx.save();
-  ctx.filter = 'blur(4.5px)';
-  ctx.fillStyle = 'rgba(34, 42, 56, 0.18)';
-  for (const s of slices) {
-    const a0 = s.startPhi - Math.PI / 2 + 0.036;
-    const a1 = s.endPhi - Math.PI / 2 - 0.036;
-    ctx.beginPath();
-    ctx.arc(cx, cy, rOutPx * 0.985, a0, a1, false);
-    ctx.arc(cx, cy, rInPx * 1.03, a1, a0, true);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.restore();
-
-  // 4) Soft interior ambient occlusion pool inside the center hole
-  const holeGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rInPx * 1.08);
-  holeGrad.addColorStop(0, 'rgba(42, 50, 66, 0.035)');
-  holeGrad.addColorStop(0.65, 'rgba(42, 50, 66, 0.085)');
-  holeGrad.addColorStop(1, 'rgba(42, 50, 66, 0.0)');
+  // 3) Soft ambient darkening under the center hole
+  const holeGrad = ctx.createRadialGradient(
+    cx + offX * 0.55, cy + offY * 0.55, 0,
+    cx + offX * 0.55, cy + offY * 0.55, rInPx * 1.2
+  );
+  holeGrad.addColorStop(0.0, 'rgba(72, 120, 140, 0.07)');
+  holeGrad.addColorStop(0.65, 'rgba(72, 120, 140, 0.14)');
+  holeGrad.addColorStop(1.0, 'rgba(72, 120, 140, 0.0)');
   ctx.fillStyle = holeGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, rInPx * 1.08, 0, Math.PI * 2);
+  ctx.arc(cx + offX * 0.55, cy + offY * 0.55, rInPx * 1.2, 0, Math.PI * 2);
   ctx.fill();
 
   const tex = new THREE.CanvasTexture(c);
@@ -486,30 +522,36 @@ function createContactShadowTexture() {
   return tex;
 }
 
-const contactShadowPlane = new THREE.Mesh(
-  new THREE.PlaneGeometry(5.6, 5.6),
+const floatingShadowPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(7.6, 7.6),
   new THREE.MeshBasicMaterial({
-    map: createContactShadowTexture(),
+    map: createFloatingShadowTexture(),
     transparent: true,
     depthWrite: false,
-    opacity: 0.96,
+    opacity: 0.98,
   })
 );
-contactShadowPlane.rotation.x = -Math.PI / 2;
-contactShadowPlane.position.y = 0.002;
-scene.add(contactShadowPlane);
+floatingShadowPlane.rotation.x = -Math.PI / 2;
+floatingShadowPlane.position.y = 0.0;
+scene.add(floatingShadowPlane);
 
-// Build beveled slice geometry with constant-width parallel seam gaps & subtle vertex AO
-function buildSliceGeometry(startPhi, endPhi) {
+// Build beveled clay slice geometry with baked crevice, hole, and stepped-wall AO
+function buildClaySliceGeometry(idx) {
+  const s = slices[idx];
+  const prev = slices[(idx - 1 + slices.length) % slices.length];
+  const next = slices[(idx + 1) % slices.length];
+
+  const bodyDepth = Math.max(0.12, s.height - BEVEL_THICKNESS * 2);
   const inset = BEVEL_SIZE + GAP_HALF;
 
   const dOut = Math.asin(Math.min(0.95, inset / R_OUT));
   const dIn = Math.asin(Math.min(0.95, inset / R_IN));
 
-  const alphaOutStart = Math.PI / 2 - (startPhi + dOut);
-  const alphaOutEnd = Math.PI / 2 - (endPhi - dOut);
-  const alphaInStart = Math.PI / 2 - (startPhi + dIn);
-  const alphaInEnd = Math.PI / 2 - (endPhi - dIn);
+  // Clockwise phi -> 2D shape math angle alpha = PI/2 - phi
+  const alphaOutStart = Math.PI / 2 - (s.startPhi + dOut);
+  const alphaOutEnd = Math.PI / 2 - (s.endPhi - dOut);
+  const alphaInStart = Math.PI / 2 - (s.startPhi + dIn);
+  const alphaInEnd = Math.PI / 2 - (s.endPhi - dIn);
 
   const shape = new THREE.Shape();
   shape.absarc(0, 0, R_OUT, alphaOutEnd, alphaOutStart, false);
@@ -517,30 +559,30 @@ function buildSliceGeometry(startPhi, endPhi) {
   shape.absarc(0, 0, R_IN, alphaInStart, alphaInEnd, true);
   shape.closePath();
 
-  const extrudeSettings = {
-    depth: BODY_DEPTH,
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: bodyDepth,
     bevelEnabled: true,
     bevelThickness: BEVEL_THICKNESS,
     bevelSize: BEVEL_SIZE,
     bevelOffset: 0,
-    bevelSegments: 8,
-    curveSegments: 56,
-  };
+    bevelSegments: 10,
+    curveSegments: 72,
+  });
 
-  const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+  // Align bottom bevel to y = 0, top bevel to y = s.height
   geo.translate(0, 0, BEVEL_THICKNESS);
   geo.rotateX(-Math.PI / 2);
   geo.computeVertexNormals();
 
-  // Compute smooth procedural AO in vertex colors (inner hole + radial seam gaps + floor rim)
+  // Compute smooth procedural AO stored in vertex colors (used chromatically in shader so crevices stay rich!)
   const pos = geo.attributes.position;
   const nrm = geo.attributes.normal;
-  const colors = new Float32Array(pos.count * 3);
+  const aoAttr = new Float32Array(pos.count);
 
-  const nStartX = Math.cos(startPhi);
-  const nStartZ = Math.sin(startPhi);
-  const nEndX = -Math.cos(endPhi);
-  const nEndZ = -Math.sin(endPhi);
+  const nStartX = Math.cos(s.startPhi);
+  const nStartZ = Math.sin(s.startPhi);
+  const nEndX = -Math.cos(s.endPhi);
+  const nEndZ = -Math.sin(s.endPhi);
 
   const rInActual = R_IN - BEVEL_SIZE;
 
@@ -550,364 +592,281 @@ function buildSliceGeometry(startPhi, endPhi) {
     const z = pos.getZ(i);
     const ny = nrm.getY(i);
 
-    const hNorm = THREE.MathUtils.clamp(y / TOTAL_HEIGHT, 0, 1);
+    const hNorm = THREE.MathUtils.clamp(y / s.height, 0, 1);
     const r = Math.hypot(x, z);
 
-    let ao = 1.0;
+    let occ = 0.0;
 
-    // 1) Inner-hole cavity AO (subtle darkening down inside the hole)
-    if (r < rInActual + 0.16) {
-      const holeProximity = 1.0 - THREE.MathUtils.clamp((r - rInActual) / 0.16, 0, 1);
+    // 1) Center hole cavity occlusion
+    if (r < rInActual + 0.22) {
+      const holeProx = 1.0 - THREE.MathUtils.clamp((r - rInActual) / 0.22, 0, 1);
       const holeDepth = 1.0 - THREE.MathUtils.smoothstep(hNorm, 0.04, 0.94);
-      const wallWeight = 1.0 - THREE.MathUtils.clamp(ny, 0, 1);
-      ao -= holeProximity * holeDepth * (0.14 + 0.08 * wallWeight);
+      const wallW = 1.0 - THREE.MathUtils.clamp(ny, 0, 1) * 0.72;
+      occ += holeProx * holeDepth * wallW * 0.34;
     }
 
-    // 2) Inter-slice seam cavity AO on the radial cut faces
+    // 2) Seam & stepped-wall contact occlusion near startPhi (against prev slice)
     const distStart = x * nStartX + z * nStartZ;
-    const distEnd = x * nEndX + z * nEndZ;
-    const minSeamDist = Math.min(distStart, distEnd);
-    if (minSeamDist < GAP_HALF + 0.095) {
-      const seamProximity = 1.0 - THREE.MathUtils.clamp((minSeamDist - GAP_HALF) / 0.095, 0, 1);
-      const seamDepth = 1.0 - THREE.MathUtils.smoothstep(hNorm, 0.05, 0.92);
-      const sideFactor = 1.0 - THREE.MathUtils.clamp(ny, 0, 1) * 0.88;
-      ao -= seamProximity * seamDepth * sideFactor * 0.16;
+    const prevStepUp = Math.max(0, prev.height - s.height);
+    if (distStart < GAP_HALF + 0.14) {
+      const prox = 1.0 - THREE.MathUtils.clamp((distStart - GAP_HALF) / 0.14, 0, 1);
+      // Radial wall inside tight seam
+      const belowNeighbor = 1.0 - THREE.MathUtils.smoothstep(y, prev.height - 0.05, prev.height + 0.03);
+      const wallFactor = 1.0 - THREE.MathUtils.clamp(ny, 0, 1) * 0.75;
+      occ += prox * belowNeighbor * wallFactor * 0.34;
+      // Top-surface crease right next to a taller neighbor's stepped wall!
+      if (prevStepUp > 0.01 && ny > 0.35) {
+        const stepStrength = THREE.MathUtils.clamp(prevStepUp / 0.16, 0, 1);
+        occ += prox * prox * stepStrength * 0.28;
+      }
     }
 
-    // 3) Gentle floor-contact occlusion near y = 0
-    const floorOcc = (1.0 - THREE.MathUtils.smoothstep(hNorm, 0.0, 0.25)) * 0.07;
-    ao -= floorOcc;
+    // 3) Seam & stepped-wall contact occlusion near endPhi (against next slice)
+    const distEnd = x * nEndX + z * nEndZ;
+    const nextStepUp = Math.max(0, next.height - s.height);
+    if (distEnd < GAP_HALF + 0.14) {
+      const prox = 1.0 - THREE.MathUtils.clamp((distEnd - GAP_HALF) / 0.14, 0, 1);
+      const belowNeighbor = 1.0 - THREE.MathUtils.smoothstep(y, next.height - 0.05, next.height + 0.03);
+      const wallFactor = 1.0 - THREE.MathUtils.clamp(ny, 0, 1) * 0.75;
+      occ += prox * belowNeighbor * wallFactor * 0.34;
+      if (nextStepUp > 0.01 && ny > 0.35) {
+        const stepStrength = THREE.MathUtils.clamp(nextStepUp / 0.16, 0, 1);
+        occ += prox * prox * stepStrength * 0.28;
+      }
+    }
 
-    ao = THREE.MathUtils.clamp(ao, 0.74, 1.0);
-    colors[i * 3] = ao;
-    colors[i * 3 + 1] = ao;
-    colors[i * 3 + 2] = ao;
+    // 4) Soft bottom-curve rounding shadow (gives floating clay volume along underside)
+    const underCurve = (1.0 - THREE.MathUtils.smoothstep(hNorm, 0.0, 0.24)) * 0.22;
+    occ += underCurve;
+
+    aoAttr[i] = 1.0 - THREE.MathUtils.clamp(occ, 0.0, 0.62);
   }
 
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute('aBakedAO', new THREE.BufferAttribute(aoAttr, 1));
   return geo;
 }
 
-const donutGroup = new THREE.Group();
-scene.add(donutGroup);
+// Create matte clay PBR material with Beer-Lambert chromatic shadow deepening
+// Guarantees shadows & AO crevices become DEEPER and MORE SATURATED in their own hue,
+// never turning muddy gray, brown, or olive!
+function createMatteClayMaterial(hexColor) {
+  const baseColor = new THREE.Color(hexColor);
 
-// Build slice meshes with clean silky-matte studio material
-slices.forEach((s) => {
-  const geo = buildSliceGeometry(s.startPhi, s.endPhi);
-  const baseColor = new THREE.Color(s.color);
-
-  // Subtle pure-hue bounce keeps yellow/coral/mint shadows crisp instead of muddy olive/brown
-  const bounceColor = baseColor.clone();
-  const hsl = {};
-  bounceColor.getHSL(hsl);
-  bounceColor.setHSL(hsl.h, Math.min(1, hsl.s * 1.12), Math.min(0.75, hsl.l * 0.92));
-
-  const mat = new THREE.MeshStandardMaterial({
+  const mat = new THREE.MeshPhysicalMaterial({
     color: baseColor,
-    vertexColors: true,
-    roughness: 0.56,
+    roughness: 0.52,
     metalness: 0.0,
-    envMapIntensity: 0.44,
-    emissive: bounceColor,
-    emissiveIntensity: 0.055,
+    clearcoat: 0.15,
+    clearcoatRoughness: 0.34,
+    sheen: 0.22,
+    sheenRoughness: 0.68,
+    sheenColor: new THREE.Color(0xeef8fc),
+    envMapIntensity: 0.50,
   });
 
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        attribute float aBakedAO;
+        varying float vBakedAO;`
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vBakedAO = aBakedAO;`
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        varying float vBakedAO;`
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        `
+        // Beer-Lambert chromatic subsurface shadow deepening:
+        // Raises pure albedo to a power > 1 so shadowed regions & crevices stay vivid and rich
+        // instead of desaturating into olive, gray, or muddy brown.
+        vec3 baseAlbedo = max(diffuseColor.rgb, vec3(0.0001));
+        vec3 deepSaturatedHue = pow(baseAlbedo, vec3(1.82));
+
+        vec3 diffuseSum = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+        float baseLuma = max(dot(baseAlbedo, vec3(0.2126, 0.7152, 0.0722)), 0.05);
+        float litRatio = clamp(dot(diffuseSum, vec3(0.2126, 0.7152, 0.0722)) / baseLuma, 0.0, 1.35);
+
+        // Smooth shadow mask: 0 on bright top faces, rises smoothly on shaded vertical/underside faces
+        float shadowAmt = smoothstep(0.92, 0.22, litRatio);
+        float creviceAmt = clamp(1.0 - vBakedAO, 0.0, 1.0);
+
+        // Apply chromatic AO (deepens toward saturated hue instead of black)
+        vec3 aoColor = mix(vec3(1.0), mix(vec3(0.72), deepSaturatedHue / baseAlbedo, 0.62), creviceAmt * 0.75);
+        vec3 sculptedDiffuse = diffuseSum * aoColor;
+
+        // Enrich shadow chroma with subtle multi-bounce clay scatter
+        vec3 richShadowFloor = deepSaturatedHue * (0.46 + 0.16 * vBakedAO);
+        sculptedDiffuse = mix(sculptedDiffuse, max(sculptedDiffuse, richShadowFloor), shadowAmt * 0.58);
+
+        // Gentle sky-blue ambient bounce wrap on shadowed outer edges
+        vec3 skyTint = vec3(0.78, 0.90, 0.95);
+        vec3 finalDiffuse = sculptedDiffuse + skyTint * deepSaturatedHue * (shadowAmt * 0.07);
+
+        outgoingLight = finalDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;
+        #include <opaque_fragment>`
+      );
+  };
+
+  return mat;
+}
+
+const donutGroup = new THREE.Group();
+donutGroup.position.y = FLOAT_Y;
+donutGroup.rotation.y = DONUT_YAW;
+scene.add(donutGroup);
+
+slices.forEach((s, idx) => {
+  const geo = buildClaySliceGeometry(idx);
+  const mat = createMatteClayMaterial(s.color);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   donutGroup.add(mesh);
 });
 
-// Create HTML label DOM nodes once
-const labelEls = slices.map((s) => {
-  const side = Math.sin(s.midPhi) >= 0 ? 'right' : 'left';
-  const el = document.createElement('div');
-  el.className = `slice-label ${side}`;
-  el.innerHTML = `<span class="lbl-name">${s.label}</span><span class="lbl-meta">${s.pct}% · ${s.amount}</span>`;
-  labelsLayer.appendChild(el);
-  return { slice: s, side, el };
-});
+// Post-processing with multisampled render target + GTAO soft ambient occlusion
+let composer = null;
+let gtaoPass = null;
+let usePost = true;
 
-function projectToStage(vec3, width, height) {
-  const v = vec3.clone().project(camera);
-  return {
-    x: (v.x * 0.5 + 0.5) * width,
-    y: (-v.y * 0.5 + 0.5) * height,
-  };
-}
-
-// Resolve overlapping vertical label slots symmetrically within [minY, maxY]
-function relaxVerticalSlots(items, minGap, minY, maxY) {
-  if (!items.length) return;
-  items.sort((a, b) => a.y - b.y);
-
-  // Clamp initial positions
-  for (const item of items) {
-    item.y = Math.max(minY, Math.min(maxY, item.y));
+function initComposer(width, height) {
+  if (composer) {
+    composer.dispose();
+    composer = null;
   }
+  try {
+    const pw = Math.max(1, Math.round(width * dpr));
+    const ph = Math.max(1, Math.round(height * dpr));
+    const rt = new THREE.WebGLRenderTarget(pw, ph, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+    });
+    composer = new EffectComposer(renderer, rt);
 
-  // Forward pass: enforce minimum spacing downward
-  for (let i = 1; i < items.length; i++) {
-    if (items[i].y - items[i - 1].y < minGap) {
-      items[i].y = items[i - 1].y + minGap;
-    }
-  }
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
 
-  // Push back upward if bottom overflowed
-  const overflowBottom = items[items.length - 1].y - maxY;
-  if (overflowBottom > 0) {
-    items[items.length - 1].y = maxY;
-    for (let i = items.length - 2; i >= 0; i--) {
-      if (items[i + 1].y - items[i].y < minGap) {
-        items[i].y = items[i + 1].y - minGap;
+    // Initialize GTAO at full physical pixel resolution so its depth/normal buffers match MSAA target
+    gtaoPass = new GTAOPass(scene, camera, pw, ph);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    gtaoPass.blendIntensity = 0.42;
+    gtaoPass.updateGtaoMaterial({
+      radius: 0.48,
+      distanceExponent: 1.5,
+      thickness: 1.2,
+      scale: 1.0,
+      samples: 16,
+      distanceFallOff: 0.9,
+    });
+    gtaoPass.updatePdMaterial({
+      lumaPhi: 10,
+      depthPhi: 2,
+      normalPhi: 3,
+      radius: 5,
+      radiusExponent: 1,
+      rings: 2,
+      samples: 16,
+    });
+
+    // Exclude scene.background (2D texture quad) & floatingShadowPlane from GTAOPass's
+    // overrideMaterial depth/normal pass so only the 3D clay donut receives clean AO
+    const origGtaoRender = gtaoPass.render.bind(gtaoPass);
+    gtaoPass.render = function (...args) {
+      const savedBg = scene.background;
+      scene.background = null;
+      floatingShadowPlane.visible = false;
+      try {
+        return origGtaoRender(...args);
+      } finally {
+        scene.background = savedBg;
+        floatingShadowPlane.visible = true;
       }
-    }
-  }
+    };
 
-  // Final guard at top
-  if (items[0].y < minY) {
-    const shift = minY - items[0].y;
-    for (const item of items) {
-      item.y += shift;
-    }
+    composer.addPass(gtaoPass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    // Call setPixelRatio + setSize AFTER all passes are added so every pass synchronizes resolution
+    composer.setPixelRatio(dpr);
+    composer.setSize(width, height);
+    usePost = true;
+  } catch (err) {
+    usePost = false;
+    composer = null;
   }
 }
 
-let currentWidth = 0;
-let currentHeight = 0;
-
-function layoutAndRender() {
-  const rect = stage.getBoundingClientRect();
-  const width = Math.max(280, Math.round(rect.width));
-
-  // Responsive typography & vertical stage sizing for mobile (360–480px) up to desktop
-  const t = THREE.MathUtils.clamp((width - 320) / (500 - 320), 0, 1);
-  const nameFontPx = THREE.MathUtils.lerp(11.5, 14.0, t);
-  const metaFontPx = THREE.MathUtils.lerp(10.0, 12.0, t);
-  const padX = Math.round(THREE.MathUtils.lerp(10, 18, t));
-  const height = Math.round(THREE.MathUtils.lerp(246, 312, t));
-
-  if (height !== currentHeight) {
-    stage.style.height = `${height}px`;
-  }
-  currentWidth = width;
-  currentHeight = height;
-
-  // Apply font sizes first so we can measure real text widths
-  for (const item of labelEls) {
-    item.el.querySelector('.lbl-name').style.fontSize = `${nameFontPx.toFixed(2)}px`;
-    item.el.querySelector('.lbl-meta').style.fontSize = `${metaFontPx.toFixed(2)}px`;
-  }
-
-  let maxLeftW = 0;
-  let maxRightW = 0;
-  let maxLabelH = 0;
-  for (const item of labelEls) {
-    const r = item.el.getBoundingClientRect();
-    maxLabelH = Math.max(maxLabelH, r.height);
-    if (item.side === 'left') maxLeftW = Math.max(maxLeftW, r.width);
-    else maxRightW = Math.max(maxRightW, r.width);
-  }
-
-  // Horizontal safe zone for the donut between left and right label columns
-  const labelGapToDonut = THREE.MathUtils.lerp(13, 22, t);
-  const leftZoneEnd = padX + maxLeftW + labelGapToDonut;
-  const rightZoneStart = width - padX - maxRightW - labelGapToDonut;
-  const availDonutW = Math.max(124, rightZoneStart - leftZoneEnd);
-  const availDonutH = height - 34;
-
-  // Desired projected pixel width of the donut outer diameter
-  const donutOuterDiamWorld = (R_OUT + BEVEL_SIZE) * 2;
-  const targetDonutPxW = Math.min(availDonutW * 0.98, availDonutH * 1.52);
-
-  // Compute exact camera distance so donut projected width == targetDonutPxW
+function renderFrame(width, height) {
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
 
+  // Fit donut boldly to ~80% of card width (hero illustration framing)
+  const outerDiamWorld = (R_OUT + BEVEL_SIZE) * 2;
+  const targetFracW = 0.79;
   const vFovRad = THREE.MathUtils.degToRad(camera.fov);
   const hFovTan = Math.tan(vFovRad / 2) * camera.aspect;
-  const fracW = targetDonutPxW / width;
-  const camDist = (donutOuterDiamWorld * 0.5) / (fracW * hFovTan);
-
-  // Subtle horizontal centering inside the asymmetric left/right label space
-  const desiredCenterPxX = (leftZoneEnd + rightZoneStart) * 0.5;
-  const centerOffsetPx = desiredCenterPxX - width * 0.5;
-  const worldPerPx = donutOuterDiamWorld / targetDonutPxW;
-  const targetShiftX = -centerOffsetPx * worldPerPx;
+  const camDist = (outerDiamWorld * 0.5) / (targetFracW * hFovTan);
 
   camera.position.set(
-    targetShiftX,
+    0,
     LOOK_TARGET.y + camDist * Math.sin(CAM_ELEV),
     LOOK_TARGET.z + camDist * Math.cos(CAM_ELEV)
   );
-  camera.lookAt(targetShiftX, LOOK_TARGET.y, LOOK_TARGET.z);
+  camera.lookAt(LOOK_TARGET);
   camera.updateMatrixWorld();
 
   renderer.setSize(width, height, false);
-  renderer.render(scene, camera);
 
-  // Compute 3D->2D projected anchor points and elbow points
-  const rAnchor = R_IN + (R_OUT - R_IN) * 0.58;
-  const rElbow = R_OUT + 0.30;
-
-  const leftItems = [];
-  const rightItems = [];
-
-  for (const item of labelEls) {
-    const phi = item.slice.midPhi;
-    const anchor3D = new THREE.Vector3(
-      rAnchor * Math.sin(phi),
-      TOTAL_HEIGHT,
-      -rAnchor * Math.cos(phi)
-    );
-    const elbow3D = new THREE.Vector3(
-      rElbow * Math.sin(phi),
-      TOTAL_HEIGHT * 0.72,
-      -rElbow * Math.cos(phi)
-    );
-
-    const a2 = projectToStage(anchor3D, width, height);
-    const e2 = projectToStage(elbow3D, width, height);
-
-    let desiredY = e2.y;
-    const cosPhi = Math.cos(phi);
-    if (cosPhi > 0.72) desiredY -= 14;
-    if (cosPhi < -0.72) desiredY += 16;
-
-    const entry = {
-      ...item,
-      ax: a2.x,
-      ay: a2.y,
-      ex: e2.x,
-      ey: e2.y,
-      y: desiredY,
-    };
-
-    if (item.side === 'left') leftItems.push(entry);
-    else rightItems.push(entry);
+  if (usePost) {
+    initComposer(width, height);
   }
 
-  const labelPadTop = Math.max(22, maxLabelH * 0.58 + 6);
-  const labelPadBottom = Math.max(22, maxLabelH * 0.58 + 6);
-  const minSlotGap = Math.max(maxLabelH + 10, THREE.MathUtils.lerp(42, 52, t));
-
-  relaxVerticalSlots(leftItems, minSlotGap, labelPadTop, height - labelPadBottom);
-  relaxVerticalSlots(rightItems, minSlotGap, labelPadTop, height - labelPadBottom);
-
-  // Render crisp SVG leader lines & position HTML labels
-  leaderSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  const svgParts = [];
-
-  const leftTextEdge = padX + maxLeftW;
-  const rightTextEdge = width - padX - maxRightW;
-  const textToLineGap = THREE.MathUtils.lerp(6, 9, t);
-
-  const allItems = [...leftItems, ...rightItems];
-  for (const it of allItems) {
-    const ly = it.y;
-    let tx, kx;
-
-    if (it.side === 'left') {
-      it.el.style.left = `${padX}px`;
-      it.el.style.right = 'auto';
-      it.el.style.width = `${Math.ceil(maxLeftW)}px`;
-      it.el.style.top = `${ly}px`;
-
-      tx = leftTextEdge + textToLineGap;
-      const dy = Math.abs(ly - it.ay);
-      const naturalKnee = it.ax - Math.max(10, Math.min(26, dy * 0.65 + 8));
-      kx = Math.max(tx + 6, Math.min(naturalKnee, it.ex));
-      if (kx > it.ax - 4) kx = Math.max(tx + 4, it.ax - 8);
-    } else {
-      it.el.style.left = `${Math.floor(rightTextEdge)}px`;
-      it.el.style.right = 'auto';
-      it.el.style.width = `${Math.ceil(maxRightW)}px`;
-      it.el.style.top = `${ly}px`;
-
-      tx = rightTextEdge - textToLineGap;
-      const dy = Math.abs(ly - it.ay);
-      const naturalKnee = it.ax + Math.max(10, Math.min(26, dy * 0.65 + 8));
-      kx = Math.min(tx - 6, Math.max(naturalKnee, it.ex));
-      if (kx < it.ax + 4) kx = Math.min(tx - 4, it.ax + 8);
-    }
-
-    const isBottomCenter = it.slice.midPhi > Math.PI * 0.85 && it.slice.midPhi < Math.PI * 1.15;
-    if (isBottomCenter && it.side === 'right') {
-      kx = Math.min(tx - 10, it.ax + Math.max(14, Math.abs(ly - it.ay) * 0.5));
-    }
-
-    svgParts.push(
-      `<polyline points="${it.ax.toFixed(1)},${it.ay.toFixed(1)} ${kx.toFixed(1)},${ly.toFixed(1)} ${tx.toFixed(1)},${ly.toFixed(1)}" fill="none" stroke="#6f6a62" stroke-opacity="0.62" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`,
-      `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="2.8" fill="#ffffff" stroke="#6f6a62" stroke-opacity="0.72" stroke-width="1.15"/>`
-    );
+  if (usePost && composer) {
+    composer.render();
+  } else {
+    renderer.render(scene, camera);
   }
-
-  leaderSvg.innerHTML = svgParts.join('');
 }
 
-// Brief, clean entrance animation (static thereafter; honors reduced motion & background tabs)
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastW = 0;
+let lastH = 0;
 
-function runEntrance() {
-  window.__agyChartReady = true;
-  clearTimeout(window.__agyChartTimeout);
+function layoutAndRender() {
+  const rect = stageWrap.getBoundingClientRect();
+  const width = Math.max(260, Math.round(rect.width));
+  const height = Math.max(200, Math.round(rect.height));
+  if (width === lastW && height === lastH) return;
+  lastW = width;
+  lastH = height;
 
-  if (prefersReducedMotion || document.hidden) {
-    donutGroup.scale.set(1, 1, 1);
-    donutGroup.position.y = 0;
-    contactShadowPlane.material.opacity = 0.96;
-    layoutAndRender();
-    return;
-  }
-
-  const duration = 380;
-  const start = performance.now();
-
-  function tick(now) {
-    const raw = Math.min(1, (now - start) / duration);
-    const ease = 1 - Math.pow(1 - raw, 3);
-    const s = 0.94 + 0.06 * ease;
-    donutGroup.scale.set(s, 0.86 + 0.14 * ease, s);
-    donutGroup.position.y = (1 - ease) * 0.06;
-    contactShadowPlane.material.opacity = 0.96 * ease;
-
-    if (raw === 0 || currentWidth === 0) {
-      layoutAndRender();
-    } else {
-      renderer.render(scene, camera);
-    }
-
-    if (raw < 1 && !document.hidden) {
-      requestAnimationFrame(tick);
-    } else {
-      donutGroup.scale.set(1, 1, 1);
-      donutGroup.position.y = 0;
-      contactShadowPlane.material.opacity = 0.96;
-      layoutAndRender();
-    }
-  }
-
-  layoutAndRender();
-  requestAnimationFrame(tick);
-}
-
-// Re-layout cleanly once Pretendard font finishes loading and on resize
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => {
-    if (window.__agyChartReady) layoutAndRender();
-  });
+  renderFrame(width, height);
+  window.__agyIllustReady = true;
+  clearTimeout(window.__agyIllustTimeout);
 }
 
 let resizeTimer = null;
 const ro = new ResizeObserver(() => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (window.__agyChartReady) layoutAndRender();
-  }, 40);
+    layoutAndRender();
+  }, 60);
 });
-ro.observe(stage);
+ro.observe(stageWrap);
 
-runEntrance();
+layoutAndRender();
 </script>
 </body>
 </html>
