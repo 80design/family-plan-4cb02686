@@ -48,6 +48,8 @@
   .legend { list-style: none; padding: 0; margin: 20px 0 0; }
   .legend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .legend li:last-child { border-bottom: 0; }
+  .legend li.total { border-top: 1.5px solid var(--ink); border-bottom: 0; margin-top: -1px; padding-top: 14px; }
+  .legend li.total .name, .legend li.total .amt { font-weight: 700; font-size: 1.08rem; }
   .dot { width: 10px; height: 10px; border-radius: 3px; transform: translateY(1px); }
   .legend .name { font-weight: 600; }
   .legend .sub { display: block; font-size: .86rem; color: var(--ink2); font-weight: 400; }
@@ -239,6 +241,7 @@
       <li><span class="dot" style="background:var(--c-us)"></span><span class="name">미국 주식 (S&amp;P500)<span class="sub">NH ISA 절세계좌 · 매달 약 250만원씩</span></span><span class="amt">1,500만원</span></li>
       <li><span class="dot" style="background:var(--c-wait)"></span><span class="name">대기 자금<span class="sub">1월 말 대출 금리를 보고 투자할지 갚을지 정해요</span></span><span class="amt">1,500만원</span></li>
       <li><span class="dot" style="background:var(--c-cash)"></span><span class="name">비상금<span class="sub">생활·육아에 쓸 돈 · 투자하지 않아요</span></span><span class="amt">500만원</span></li>
+      <li class="total"><span></span><span class="name">합계<span class="sub">집 마련에 쓰고 남은 보증금 전부</span></span><span class="amt">8,815.5만원</span></li>
     </ul>
   </section>
 
