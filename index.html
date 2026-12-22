@@ -180,18 +180,18 @@
   .stock .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .stock .nm { font-weight: 700; font-size: 1.05rem; }
   .stock .what { font-size: .82rem; color: var(--ink3); margin-left: 6px; font-weight: 400; }
-  .stock .pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .stock .pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  .stock .pct small { font-size: .82rem; font-weight: 500; color: var(--ink2); margin-right: 6px; }
   .meter { height: 4px; background: var(--soft); border-radius: 4px; margin: 10px 0 10px; }
   .meter i { display: block; height: 100%; background: var(--g2); border-radius: 0 4px 4px 0; }
   .stock p { margin: 0; color: var(--ink2); font-size: .92rem; }
   .stock p.sub { margin-top: 8px; color: var(--ink3); font-size: .88rem; }
 
   /* notes */
-  .qa { background: var(--sand); border-radius: 18px; padding: 6px 20px; }
-  .qa div { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .qa div:last-child { border-bottom: 0; }
-  .qa b { display: block; margin-bottom: 4px; }
-  .qa span { color: var(--ink2); font-size: .93rem; }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qa div { background: var(--sand); border-radius: 16px; padding: 16px 15px; }
+  .qa b { display: block; margin-bottom: 6px; font-size: .98rem; line-height: 1.4; }
+  .qa span { display: block; color: var(--ink2); font-size: .88rem; line-height: 1.55; }
 
   /* timeline */
   .tl { list-style: none; padding: 0; margin: 0; position: relative; }
@@ -340,13 +340,13 @@
     </div>
   </div>
     <div class="stocks">
-      <div class="stock"><div class="top"><span class="nm">KODEX 200<span class="what">코스피 200개 묶음</span></span><span class="pct">26%</span></div><div class="meter"><i style="width:100%;background:#7fc8a9"></i></div><p>시장 전체를 한 번에 사는 바탕이에요. 종목 하나가 잘못돼도 전체가 크게 흔들리지 않아서, 나머지 종목이 틀렸을 때 계좌를 받쳐 줘요. 코스피가 고점보다 40% 넘게 내려와 있어서 지금부터 3년을 보면 되돌림 여지도 있어요.</p><p class="sub">다만 안에 반도체가 절반쯤 들어 있어요. 그래서 반도체 합산 비중에 포함해서 따져요. 코스피가 많이 떨어지면 나눠 사기로 한 몫을 앞당겨 더 담아요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">SK하이닉스<span class="what">메모리 반도체</span></span><span class="pct">15%</span></div><div class="meter"><i style="width:57.7%;background:#f2d27a"></i></div><p>AI 서버에 들어가는 메모리를 만드는 회사라, 이번 계획에서 수익을 가장 크게 노리는 종목이에요. 2027년까지 수요가 이어질 거라고 보는 분야예요.</p><p class="sub">대신 최근 1년 동안 고점에서 65%까지 내려간 적이 있을 만큼 오르내림이 커요. 그래서 15%(약 1,020만원, 8주 안팎)까지만 담고, 반도체 합산이 55%를 넘으면 더 사지 않아요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">KB금융<span class="what">은행</span></span><span class="pct">15%</span></div><div class="meter"><i style="width:57.7%;background:#8fb4e3"></i></div><p>배당이 넉넉하고, 일곱 곳 중 가장 차분하게 움직이는 종목이에요. 최근 1년 최대 하락이 28%로 다른 종목(65~75%)보다 훨씬 작았어요.</p><p class="sub">하이닉스와 같이 움직이는 정도도 낮아서(상관 0.23), 반도체가 흔들릴 때 계좌를 받쳐 주는 역할이에요. 그래서 15%로 넉넉히 잡았어요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">한화에어로스페이스<span class="what">방산·조선</span></span><span class="pct">14%</span></div><div class="meter"><i style="width:53.8%;background:#f0a982"></i></div><p>폴란드에 약 5.6조원어치 천무 3차 계약이 2025년 12월 29일에 이미 확정됐어요. 내년부터 납품이 늘면서 매출이 따라 올라올 거라고 봐요.</p><p class="sub">하이닉스와 움직임이 거의 따로예요(상관 0.24). 그래서 분산에 도움이 돼요. 이미 많이 오른 가격이라 절반은 6개월에 나눠 사고, 나머지 절반은 추가 수주나 분기 이익 증가를 보고 사요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">HD현대일렉트릭<span class="what">전력기기</span></span><span class="pct">10%</span></div><div class="meter"><i style="width:38.5%;background:#b9a2d9"></i></div><p>AI 데이터센터와 송전망에 쓰이는 변압기를 만들어요. 미국 공장이 2027년 4월에 완공되면 미국 매출이 늘어요.</p><p class="sub">그런데 하이닉스와 같이 움직이는 정도가 높고(상관 0.63) 최근 1년 최대 하락도 75%였어요. 반도체와 함께 흔들릴 수 있어서 비중은 10%로 작게 잡았어요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">현대모비스<span class="what">자동차·로봇 부품</span></span><span class="pct">10%</span></div><div class="meter"><i style="width:38.5%;background:#85cfd8"></i></div><p>자동차 부품이 본업이고, 내년 하반기부터 로봇 부품 매출이 시작될 예정이에요. 이 새 사업이 가격에 얼마나 반영될지가 핵심이에요.</p><p class="sub">최근 1년 변동은 74%로 작지 않아요. 그래서 1월 CES 2027 발표를 보고 사기 시작해요(약 15주). 발표가 기대에 못 미치면 사는 시기를 늦춰요.</p></div>
-      <div class="stock"><div class="top"><span class="nm">SOL 화장품 ETF<span class="what">K뷰티 10곳 묶음</span></span><span class="pct">10%</span></div><div class="meter"><i style="width:38.5%;background:#f2a7bd"></i></div><p>화장품 수출이 늘고 있는 K뷰티 상위 종목을 묶어서 사요. 반도체가 빠질 때도 따로 움직였던 분야라 분산 역할이에요.</p><p class="sub">ETF 안의 상위 3개 종목은 2026년 7월 보도 기준이라 지금과 다를 수 있어요. 한 종목이 아니라 묶음이라 종목별 사건에 덜 흔들려요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">KODEX 200<span class="what">코스피 200개 묶음</span></span><span class="pct"><small>1,772만원</small>26%</span></div><div class="meter"><i style="width:100%;background:#7fc8a9"></i></div><p>시장 전체를 한 번에 사는 바탕이에요. 종목 하나가 잘못돼도 전체가 크게 흔들리지 않아서, 나머지 종목이 틀렸을 때 계좌를 받쳐 줘요. 코스피가 고점보다 40% 넘게 내려와 있어서 지금부터 3년을 보면 되돌림 여지도 있어요.</p><p class="sub">다만 안에 반도체가 절반쯤 들어 있어요. 그래서 반도체 합산 비중에 포함해서 따져요. 코스피가 많이 떨어지면 나눠 사기로 한 몫을 앞당겨 더 담아요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">SK하이닉스<span class="what">메모리 반도체</span></span><span class="pct"><small>1,022만원</small>15%</span></div><div class="meter"><i style="width:57.7%;background:#f2d27a"></i></div><p>AI 서버에 들어가는 메모리를 만드는 회사라, 이번 계획에서 수익을 가장 크게 노리는 종목이에요. 2027년까지 수요가 이어질 거라고 보는 분야예요.</p><p class="sub">대신 최근 1년 동안 고점에서 65%까지 내려간 적이 있을 만큼 오르내림이 커요. 그래서 15%(약 1,020만원, 8주 안팎)까지만 담고, 반도체 합산이 55%를 넘으면 더 사지 않아요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">KB금융<span class="what">은행</span></span><span class="pct"><small>1,022만원</small>15%</span></div><div class="meter"><i style="width:57.7%;background:#8fb4e3"></i></div><p>배당이 넉넉하고, 일곱 곳 중 가장 차분하게 움직이는 종목이에요. 최근 1년 최대 하락이 28%로 다른 종목(65~75%)보다 훨씬 작았어요.</p><p class="sub">하이닉스와 같이 움직이는 정도도 낮아서(상관 0.23), 반도체가 흔들릴 때 계좌를 받쳐 주는 역할이에요. 그래서 15%로 넉넉히 잡았어요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">한화에어로스페이스<span class="what">방산·조선</span></span><span class="pct"><small>954만원</small>14%</span></div><div class="meter"><i style="width:53.8%;background:#f0a982"></i></div><p>폴란드에 약 5.6조원어치 천무 3차 계약이 2025년 12월 29일에 이미 확정됐어요. 내년부터 납품이 늘면서 매출이 따라 올라올 거라고 봐요.</p><p class="sub">하이닉스와 움직임이 거의 따로예요(상관 0.24). 그래서 분산에 도움이 돼요. 이미 많이 오른 가격이라 절반은 6개월에 나눠 사고, 나머지 절반은 추가 수주나 분기 이익 증가를 보고 사요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">HD현대일렉트릭<span class="what">전력기기</span></span><span class="pct"><small>682만원</small>10%</span></div><div class="meter"><i style="width:38.5%;background:#b9a2d9"></i></div><p>AI 데이터센터와 송전망에 쓰이는 변압기를 만들어요. 미국 공장이 2027년 4월에 완공되면 미국 매출이 늘어요.</p><p class="sub">그런데 하이닉스와 같이 움직이는 정도가 높고(상관 0.63) 최근 1년 최대 하락도 75%였어요. 반도체와 함께 흔들릴 수 있어서 비중은 10%로 작게 잡았어요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">현대모비스<span class="what">자동차·로봇 부품</span></span><span class="pct"><small>682만원</small>10%</span></div><div class="meter"><i style="width:38.5%;background:#85cfd8"></i></div><p>자동차 부품이 본업이고, 내년 하반기부터 로봇 부품 매출이 시작될 예정이에요. 이 새 사업이 가격에 얼마나 반영될지가 핵심이에요.</p><p class="sub">최근 1년 변동은 74%로 작지 않아요. 그래서 1월 CES 2027 발표를 보고 사기 시작해요(약 15주). 발표가 기대에 못 미치면 사는 시기를 늦춰요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">SOL 화장품 ETF<span class="what">K뷰티 10곳 묶음</span></span><span class="pct"><small>682만원</small>10%</span></div><div class="meter"><i style="width:38.5%;background:#f2a7bd"></i></div><p>화장품 수출이 늘고 있는 K뷰티 상위 종목을 묶어서 사요. 반도체가 빠질 때도 따로 움직였던 분야라 분산 역할이에요.</p><p class="sub">ETF 안의 상위 3개 종목은 2026년 7월 보도 기준이라 지금과 다를 수 있어요. 한 종목이 아니라 묶음이라 종목별 사건에 덜 흔들려요.</p></div>
     </div>
   </section>
 
