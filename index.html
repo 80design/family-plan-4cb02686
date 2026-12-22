@@ -223,9 +223,22 @@
   .asof b { display: block; font-size: 1.02rem; }
   .asof span { color: var(--ink2); font-size: .88rem; }
   .asof + .stats { margin-top: 12px; }
-  #hynix .meter i { background: var(--g4); }
-  #hynix .stock p b { color: var(--ink); }
-  .qa a { color: var(--g2); font-weight: 600; }
+  .gap { margin-top: 12px; }
+  .more { margin: 16px 0 0; }
+  .more a { color: var(--g2); font-weight: 600; }
+  .stock .sp { margin-top: 6px; }
+  .stock ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink2); font-size: .92rem; }
+  .stock ul.keep { margin-top: 0; }
+  .stock li { margin: 6px 0; }
+  .stock li b { color: var(--ink); }
+  .hb { list-style: none; margin: 0; padding: 0; }
+  .hb li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; font-size: .9rem; }
+  .hv { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ht { grid-column: 1 / -1; position: relative; height: 10px; }
+  .ht i { position: absolute; top: 0; bottom: 0; background: var(--g4); border-radius: 0 4px 4px 0; }
+  .ht i.hot { background: var(--g2); }
+  .ht i.neg { background: var(--clay); border-radius: 4px 0 0 4px; }
+  .ht u { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--ink3); }
   .chart { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
   .chart h3 { font-size: .95rem; margin: 0 0 14px; }
   .chart h3 small { font-weight: 400; color: var(--ink2); margin-left: 4px; }
@@ -255,15 +268,23 @@
   .chart table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
   .chart th, .chart td { text-align: right; padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
   .chart th:first-child { text-align: left; }
+  .chart > table:first-child, .chart h3 + table { margin-top: 0; }
+  .chart td { white-space: nowrap; padding-left: 8px; }
+  .chart .four th + th { padding-left: 14px; }
+  .chart th small, .chart td small { display: block; color: var(--ink2); font-size: .8rem; line-height: 1.5; }
+  .chart tr.sum > * { font-weight: 700; border-top: 1.5px solid var(--ink); border-bottom: 0; }
+  .chart .four { font-size: .86rem; }
+  .gl.zero { border-color: var(--ink3); }
   .chart thead th { color: var(--ink2); font-size: .84rem; }
 
   footer { margin-top: 72px; font-size: .78rem; color: var(--ink3); line-height: 1.7; }
+  @media (max-width: 360px) { .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
   @media (max-width: 420px) { h1 { font-size: 1.7rem; } .stat .v { font-size: 1.35rem; } }
 </style>
 </head>
 <body>
 <main>
-<nav class="tabs" aria-label="보고서 고르기"><a href="#plan">보증금 투자계획</a><a href="#hynix">하이닉스 투자상황</a></nav>
+<nav class="tabs" aria-label="보고서 고르기"><a href="#plan">보증금 투자계획</a><a href="#hynix">2026년 투자상황</a></nav>
 <div class="panel" id="plan">
   <div class="eyebrow">2026년 12월 · 보증금 투자 계획</div>
   <h1>홍규다솜이 보증금,<br>이렇게 키워볼게요</h1>
@@ -476,25 +497,76 @@
 </div>
 
 <div class="panel" id="hynix">
-  <div class="eyebrow">2026년 12월 · 하이닉스 투자상황</div>
-  <h1>이미 가진 하이닉스,<br>지금은 이래요</h1>
-  <p class="lead">토스증권에 있는 SK하이닉스 11주 이야기예요. 보증금으로 새로 사는 몫과는 따로 봐요.</p>
+  <div class="eyebrow">2026년 12월 · 2026년 투자상황</div>
+  <h1>2025년 말에 종목을<br>정리한 뒤, 이렇게 됐어요</h1>
+  <p class="lead">2025년 말에 종목을 정리하고 나서 1년 동안 얼마를 벌고 잃었는지 모았어요.</p>
 
-  <div class="asof"><b>2026년 12월 21일 종가 1,247,000원 기준</b><span>하루에도 크게 움직이는 값이라 오늘 가격과 다를 수 있어요.</span></div>
+  <div class="asof"><b>2026년 12월 21일 종가 기준</b><span>미국 주식은 12월 18일 종가예요.</span></div>
   <div class="stats">
-    <div class="stat"><div class="k">가진 주식</div><div class="v">11주</div><div class="n">평균 매입가 약 179만 7천원</div></div>
-    <div class="stat"><div class="k">들인 돈(약)</div><div class="v">1,977만원</div><div class="n">11주를 산 값</div></div>
-    <div class="stat"><div class="k">지금 가치(약)</div><div class="v">1,372만원</div><div class="n">12월 21일 종가 기준</div></div>
-    <div class="stat"><div class="k">평가손익(약)</div><div class="v down">−605만원</div><div class="n">−30.6% · 아직 팔지 않은 손해</div></div>
+    <div class="stat"><div class="k">전체 손익(약)</div><div class="v up">+8,399만원</div><div class="n">토스 + 연금저축·ISA·금<br>퇴직연금(IRP)은 뺐어요</div></div>
+    <div class="stat"><div class="k">하이닉스가 번 돈</div><div class="v up">+6,303만원</div><div class="n">토스 기본 계좌</div></div>
+    <div class="stat"><div class="k">가장 많이 벌었을 때</div><div class="v">+3억 496만원</div><div class="n">6월 25일 · 토스 기본 계좌</div></div>
+    <div class="stat"><div class="k">정리한 종목을 그대로 뒀다면</div><div class="v down">−17%</div><div class="n">지금 17% 더 줄었어요</div></div>
   </div>
-  <p class="care">본전이 되려면 지금 가격에서 약 44% 올라야 해요.</p>
+  <div class="chart gap">
+    <h3>계좌별 손익</h3>
+    <table><thead><tr><th scope="col">계좌</th><th scope="col">손익</th></tr></thead><tbody>
+      <tr><th scope="row">토스 기본 계좌</th><td>+9,574만원</td></tr>
+      <tr><th scope="row">토스 RIA</th><td>약 −363만원</td></tr>
+      <tr><th scope="row">연금저축·ISA·금</th><td>약 −812만원</td></tr>
+      <tr class="sum"><th scope="row">합계</th><td>약 +8,399만원</td></tr>
+    </tbody></table>
+  </div>
 
   <section>
-    <h2>주가와 가진 주식 수</h2>
-    <p class="desc">집 잔금과 인테리어 비용을 마련하려고 7~9월에 대부분 팔았고, 9월 11일부터 11주를 그대로 들고 있어요.</p>
+    <h2>2025년 말에 정리한 종목</h2>
+    <p class="desc">정리한 결정은 맞았어요. 그대로 뒀다면 지금 17% 더 줄었어요. 같은 기간 KODEX 200은 약 50% 올랐어요.</p>
     <div class="chart">
+      <table class="four"><thead><tr><th scope="col">종목</th><th scope="col">판 금액</th><th scope="col">확정 손익</th><th scope="col">그대로 뒀다면</th></tr></thead><tbody>
+        <tr><th scope="row">이차전지<small>6종목</small></th><td>1,264만원</td><td>−1,067만원<small>−45.8%</small></td><td>897만원<small>−29%</small></td></tr>
+        <tr><th scope="row">그 밖의 국내<small>10종목</small></th><td>827만원</td><td>−307만원<small>−27.1%</small></td><td>833만원<small>+1%</small></td></tr>
+        <tr><th scope="row">원자재 ETF<small>3종목</small></th><td>49만원</td><td>−11만원<small>−18.6%</small></td><td>43만원<small>−13%</small></td></tr>
+        <tr class="sum"><th scope="row">합계<small>19종목</small></th><td>2,140만원</td><td>−1,386만원<small>−39.3%</small></td><td>1,773만원<small>−17%</small></td></tr>
+      </tbody></table>
+      <p class="cnote">"그대로 뒀다면"은 팔지 않았을 때 지금 가치이고, 아래 %는 판 금액과 비교한 값이에요.</p>
+    </div>
+    <p class="care">아쉬운 종목은 현대차예요. 365만원에 팔았는데 지금 447만원이에요.</p>
+  </section>
+
+  <section>
+    <h2>손익은 이렇게 움직였어요</h2>
+    <p class="desc">1~2월에 2억 890만원을 넣었고, 집 잔금과 인테리어에 쓰려고 3월부터 9월까지 3억 480만원을 뺐어요. 그래서 평가액이 줄어도 손익은 따로 봐야 해요.</p>
+    <div class="chart">
+      <h3>누적 손익 <small>토스 기본 계좌 · 원</small></h3>
+      <div class="plot price" role="img" aria-label="토스 기본 계좌 누적 손익 꺾은선 그래프. 2025년 12월 30일 +71만원에서 2026년 3월 31일 −2,770만원까지 내려갔다가 6월 25일 +3억 496만원으로 가장 높았고, 12월 21일은 +9,574만원이에요. 전체 값은 아래 표에 있어요.">
+        <span class="gl zero" style="top:83.33%"><i>0</i></span><span class="gl" style="top:59.52%"><i>1억</i></span><span class="gl" style="top:35.71%"><i>2억</i></span><span class="gl" style="top:11.9%"><i>3억</i></span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="3.85,83.16 11.54,82.4 19.23,79.9 26.92,89.93 34.62,63.48 42.31,33.4 50.0,10.72 57.69,56.95 65.38,57.68 73.08,56.98 80.77,59.13 88.46,60.62 96.15,60.54"/></svg>
+        <span class="pt" style="left:26.92%;top:89.93%"></span><span class="pt" style="left:50.0%;top:10.72%"></span><span class="pt" style="left:96.15%;top:60.54%"></span>
+        <span class="lb" style="left:26.92%;top:92.9%">−2,770만</span>
+        <span class="lb" style="left:50.0%;bottom:92.3%">+3억 496만</span>
+        <span class="lb end" style="top:64.5%">+9,574만</span>
+        <span class="hit" style="left:0.00%;width:7.69%" data-tip="12월 30일 · 손익 +71만원"></span><span class="hit" style="left:7.69%;width:7.69%" data-tip="1월 30일 · 손익 +390만원"></span><span class="hit" style="left:15.38%;width:7.69%" data-tip="2월 27일 · 손익 +1,441만원"></span><span class="hit" style="left:23.08%;width:7.69%" data-tip="3월 31일 · 손익 −2,770만원"></span><span class="hit" style="left:30.77%;width:7.69%" data-tip="4월 30일 · 손익 +8,337만원"></span><span class="hit" style="left:38.46%;width:7.69%" data-tip="5월 29일 · 손익 +2억 972만원"></span><span class="hit" style="left:46.15%;width:7.69%" data-tip="6월 25일 · 손익 +3억 496만원"></span><span class="hit" style="left:53.85%;width:7.69%" data-tip="7월 28일 · 손익 +1억 1,082만원"></span><span class="hit" style="left:61.54%;width:7.69%" data-tip="8월 31일 · 손익 +1억 773만원"></span><span class="hit" style="left:69.23%;width:7.69%" data-tip="9월 30일 · 손익 +1억 1,069만원"></span><span class="hit" style="left:76.92%;width:7.69%" data-tip="10월 30일 · 손익 +1억 164만원"></span><span class="hit" style="left:84.62%;width:7.69%" data-tip="11월 30일 · 손익 +9,541만원"></span><span class="hit" style="left:92.31%;width:7.69%" data-tip="12월 21일 · 손익 +9,574만원"></span>
+      </div>
+      <div class="xs" aria-hidden="true"><span style="left:3.85%">12월</span><span style="left:26.92%">3월</span><span style="left:50.0%">6월</span><span style="left:73.08%">9월</span><span style="left:96.15%">12/21</span></div>
+      <details><summary>표로 보기</summary>
+        <table class="three"><thead><tr><th scope="col">날짜</th><th scope="col">누적 손익</th><th scope="col">계좌 평가액</th></tr></thead><tbody><tr><th scope="row">2025년 12월 30일</th><td>+71만원</td><td>3,606만원</td></tr><tr><th scope="row">2026년 1월 30일</th><td>+390만원</td><td>5,618만원</td></tr><tr><th scope="row">2026년 2월 27일</th><td>+1,441만원</td><td>2억 5,866만원</td></tr><tr><th scope="row">2026년 3월 31일</th><td>−2,770만원</td><td>2억 1,254만원</td></tr><tr><th scope="row">2026년 4월 30일</th><td>+8,337만원</td><td>3억 1,492만원</td></tr><tr><th scope="row">2026년 5월 29일</th><td>+2억 972만원</td><td>4억 27만원</td></tr><tr><th scope="row">2026년 6월 25일 <small>가장 높았던 날</small></th><td>+3억 496만원</td><td>4억 9,550만원</td></tr><tr><th scope="row">2026년 7월 28일</th><td>+1억 1,082만원</td><td>1억 1,097만원</td></tr><tr><th scope="row">2026년 8월 31일</th><td>+1억 773만원</td><td>5,488만원</td></tr><tr><th scope="row">2026년 9월 30일</th><td>+1억 1,069만원</td><td>4,144만원</td></tr><tr><th scope="row">2026년 10월 30일</th><td>+1억 164만원</td><td>3,239만원</td></tr><tr><th scope="row">2026년 11월 30일</th><td>+9,541만원</td><td>2,616만원</td></tr><tr><th scope="row">2026년 12월 21일</th><td>+9,574만원</td><td>2,650만원</td></tr></tbody></table>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>하이닉스 자세히</h2>
+    <p class="desc">475주를 8억 718만원에 사고, 465주를 8억 5,702만원에 팔았어요.</p>
+    <div class="chart">
+      <table><tbody>
+        <tr><th scope="row">판 주식의 확정 이익</th><td>+6,948만원</td></tr>
+        <tr><th scope="row">남은 11주의 평가손실<small>평균 179.7만원 → 12월 21일 124.7만원</small></th><td>−605만원</td></tr>
+      </tbody></table>
+      <p class="cnote">정리 전부터 있던 1주 때문에 두 값을 더한 금액은 위의 +6,303만원과 조금 달라요.</p>
+    </div>
+    <div class="chart gap">
       <h3>월말 주가 <small>원</small></h3>
-      <div class="plot price" role="img" aria-label="월말 주가 꺾은선 그래프. 2025년 12월 651,000원에서 2026년 6월 2,650,000원까지 올랐다가 12월 21일 1,247,000원으로 내려왔어요. 지금 평균 매입가 179.7만원보다 낮아요. 전체 값은 아래 표에 있어요.">
+      <div class="plot price" role="img" aria-label="하이닉스 월말 주가 꺾은선 그래프. 2025년 12월 651,000원에서 2026년 6월 2,650,000원까지 올랐다가 12월 21일 1,247,000원으로 내려왔어요. 지금 평균 매입가 179.7만원보다 낮아요. 전체 값은 아래 표에 있어요.">
         <span class="gl" style="top:100.0%"><i>0</i></span><span class="gl" style="top:66.67%"><i>100만</i></span><span class="gl" style="top:33.33%"><i>200만</i></span><span class="gl" style="top:0.0%"><i>300만</i></span>
         <span class="avg" style="top:40.1%"><i>평균 매입가 179.7만</i></span>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="3.85,78.3 11.54,69.7 19.23,64.63 26.92,73.1 34.62,57.13 42.31,22.23 50.0,11.67 57.69,42.73 65.38,44.2 73.08,40.57 80.77,53.63 88.46,58.37 96.15,58.43"/></svg>
@@ -505,52 +577,77 @@
       </div>
       <div class="xs" aria-hidden="true"><span style="left:3.85%">12월</span><span style="left:26.92%">3월</span><span style="left:50.0%">6월</span><span style="left:73.08%">9월</span><span style="left:96.15%">12/21</span></div>
       <h3>월말에 가진 주식 수 <small>주</small></h3>
-      <div class="plot qty" role="img" aria-label="월말 보유 주식 수 막대그래프. 2025년 12월 6주에서 2026년 5월 160주까지 늘었다가 9월부터 11주예요. 전체 값은 아래 표에 있어요.">
+      <div class="plot qty" role="img" aria-label="하이닉스 월말 보유 주식 수 막대그래프. 2025년 12월 6주에서 2026년 5월 160주까지 늘었다가 9월부터 11주예요. 전체 값은 아래 표에 있어요.">
         <span class="gl" style="top:100%"></span>
-        <span class="col" style="left:0.00%;width:7.69%;height:3.3%"></span><span class="col" style="left:7.69%;width:7.69%;height:3.3%"></span><span class="col" style="left:15.38%;width:7.69%;height:19.4%"></span><span class="col" style="left:23.08%;width:7.69%;height:44.4%"></span><span class="col" style="left:30.77%;width:7.69%;height:62.8%"></span><span class="col" style="left:38.46%;width:7.69%;height:88.9%"></span><span class="col" style="left:46.15%;width:7.69%;height:83.3%"></span><span class="col" style="left:53.85%;width:7.69%;height:32.8%"></span><span class="col" style="left:61.54%;width:7.69%;height:11.1%"></span><span class="col" style="left:69.23%;width:7.69%;height:6.1%"></span><span class="col" style="left:76.92%;width:7.69%;height:6.1%"></span><span class="col" style="left:84.62%;width:7.69%;height:6.1%"></span><span class="col" style="left:92.31%;width:7.69%;height:6.1%"></span><span class="lb" style="left:3.85%;bottom:3.3%">6주</span><span class="lb" style="left:42.31%;bottom:88.9%">160주</span><span class="lb" style="left:96.15%;bottom:6.1%">11주</span>
-        <span class="hit" style="left:0.00%;width:7.69%" data-tip="2025년 12월 말 · 6주"></span><span class="hit" style="left:7.69%;width:7.69%" data-tip="2026년 1월 말 · 6주"></span><span class="hit" style="left:15.38%;width:7.69%" data-tip="2026년 2월 말 · 35주"></span><span class="hit" style="left:23.08%;width:7.69%" data-tip="2026년 3월 말 · 80주"></span><span class="hit" style="left:30.77%;width:7.69%" data-tip="2026년 4월 말 · 113주"></span><span class="hit" style="left:38.46%;width:7.69%" data-tip="2026년 5월 말 · 160주"></span><span class="hit" style="left:46.15%;width:7.69%" data-tip="2026년 6월 말 · 150주"></span><span class="hit" style="left:53.85%;width:7.69%" data-tip="2026년 7월 말 · 59주"></span><span class="hit" style="left:61.54%;width:7.69%" data-tip="2026년 8월 말 · 20주"></span><span class="hit" style="left:69.23%;width:7.69%" data-tip="2026년 9월 말 · 11주"></span><span class="hit" style="left:76.92%;width:7.69%" data-tip="2026년 10월 말 · 11주"></span><span class="hit" style="left:84.62%;width:7.69%" data-tip="2026년 11월 말 · 11주"></span><span class="hit" style="left:92.31%;width:7.69%" data-tip="2026년 12월 21일 · 11주"></span>
+        <span class="col" style="left:0.00%;width:7.69%;height:3.3%"></span><span class="col" style="left:7.69%;width:7.69%;height:4.4%"></span><span class="col" style="left:15.38%;width:7.69%;height:41.7%"></span><span class="col" style="left:23.08%;width:7.69%;height:44.4%"></span><span class="col" style="left:30.77%;width:7.69%;height:62.8%"></span><span class="col" style="left:38.46%;width:7.69%;height:88.9%"></span><span class="col" style="left:46.15%;width:7.69%;height:83.3%"></span><span class="col" style="left:53.85%;width:7.69%;height:32.8%"></span><span class="col" style="left:61.54%;width:7.69%;height:11.1%"></span><span class="col" style="left:69.23%;width:7.69%;height:6.1%"></span><span class="col" style="left:76.92%;width:7.69%;height:6.1%"></span><span class="col" style="left:84.62%;width:7.69%;height:6.1%"></span><span class="col" style="left:92.31%;width:7.69%;height:6.1%"></span><span class="lb" style="left:3.85%;bottom:3.3%">6주</span><span class="lb" style="left:42.31%;bottom:88.9%">160주</span><span class="lb" style="left:96.15%;bottom:6.1%">11주</span>
+        <span class="hit" style="left:0.00%;width:7.69%" data-tip="2025년 12월 말 · 6주"></span><span class="hit" style="left:7.69%;width:7.69%" data-tip="2026년 1월 말 · 8주"></span><span class="hit" style="left:15.38%;width:7.69%" data-tip="2026년 2월 말 · 75주"></span><span class="hit" style="left:23.08%;width:7.69%" data-tip="2026년 3월 말 · 80주"></span><span class="hit" style="left:30.77%;width:7.69%" data-tip="2026년 4월 말 · 113주"></span><span class="hit" style="left:38.46%;width:7.69%" data-tip="2026년 5월 말 · 160주"></span><span class="hit" style="left:46.15%;width:7.69%" data-tip="2026년 6월 말 · 150주"></span><span class="hit" style="left:53.85%;width:7.69%" data-tip="2026년 7월 말 · 59주"></span><span class="hit" style="left:61.54%;width:7.69%" data-tip="2026년 8월 말 · 20주"></span><span class="hit" style="left:69.23%;width:7.69%" data-tip="2026년 9월 말 · 11주"></span><span class="hit" style="left:76.92%;width:7.69%" data-tip="2026년 10월 말 · 11주"></span><span class="hit" style="left:84.62%;width:7.69%" data-tip="2026년 11월 말 · 11주"></span><span class="hit" style="left:92.31%;width:7.69%" data-tip="2026년 12월 21일 · 11주"></span>
       </div>
       <div class="xs" aria-hidden="true"><span style="left:3.85%">12월</span><span style="left:26.92%">3월</span><span style="left:50.0%">6월</span><span style="left:73.08%">9월</span><span style="left:96.15%">12/21</span></div>
-      <p class="cnote">점선은 지금 가진 11주의 평균 매입가예요. 마지막 값은 월말이 아니라 12월 21일이에요.</p>
+      <p class="cnote">점선은 지금 가진 11주의 평균 매입가예요. 주식 수는 사고판 날(체결일) 기준이고, 마지막 값은 12월 21일이에요.</p>
       <details><summary>표로 보기</summary>
-        <table><thead><tr><th scope="col">날짜</th><th scope="col">종가</th><th scope="col">가진 주식</th></tr></thead><tbody><tr><th scope="row">2025년 12월 말</th><td>651,000원</td><td>6주</td></tr><tr><th scope="row">2026년 1월 말</th><td>909,000원</td><td>6주</td></tr><tr><th scope="row">2026년 2월 말</th><td>1,061,000원</td><td>35주</td></tr><tr><th scope="row">2026년 3월 말</th><td>807,000원</td><td>80주</td></tr><tr><th scope="row">2026년 4월 말</th><td>1,286,000원</td><td>113주</td></tr><tr><th scope="row">2026년 5월 말</th><td>2,333,000원</td><td>160주</td></tr><tr><th scope="row">2026년 6월 말</th><td>2,650,000원</td><td>150주</td></tr><tr><th scope="row">2026년 7월 말</th><td>1,718,000원</td><td>59주</td></tr><tr><th scope="row">2026년 8월 말</th><td>1,674,000원</td><td>20주</td></tr><tr><th scope="row">2026년 9월 말</th><td>1,783,000원</td><td>11주</td></tr><tr><th scope="row">2026년 10월 말</th><td>1,391,000원</td><td>11주</td></tr><tr><th scope="row">2026년 11월 말</th><td>1,249,000원</td><td>11주</td></tr><tr><th scope="row">2026년 12월 21일</th><td>1,247,000원</td><td>11주</td></tr></tbody></table>
+        <table class="three"><thead><tr><th scope="col">날짜</th><th scope="col">종가</th><th scope="col">가진 주식</th></tr></thead><tbody><tr><th scope="row">2025년 12월 말</th><td>651,000원</td><td>6주</td></tr><tr><th scope="row">2026년 1월 말</th><td>909,000원</td><td>8주</td></tr><tr><th scope="row">2026년 2월 말</th><td>1,061,000원</td><td>75주</td></tr><tr><th scope="row">2026년 3월 말</th><td>807,000원</td><td>80주</td></tr><tr><th scope="row">2026년 4월 말</th><td>1,286,000원</td><td>113주</td></tr><tr><th scope="row">2026년 5월 말</th><td>2,333,000원</td><td>160주</td></tr><tr><th scope="row">2026년 6월 말</th><td>2,650,000원</td><td>150주</td></tr><tr><th scope="row">2026년 7월 말</th><td>1,718,000원</td><td>59주</td></tr><tr><th scope="row">2026년 8월 말</th><td>1,674,000원</td><td>20주</td></tr><tr><th scope="row">2026년 9월 말</th><td>1,783,000원</td><td>11주</td></tr><tr><th scope="row">2026년 10월 말</th><td>1,391,000원</td><td>11주</td></tr><tr><th scope="row">2026년 11월 말</th><td>1,249,000원</td><td>11주</td></tr><tr><th scope="row">2026년 12월 21일</th><td>1,247,000원</td><td>11주</td></tr></tbody></table>
       </details>
     </div>
-  </section>
-
-  <section>
-    <h2>1년 뒤 세 가지 경우</h2>
-    <p class="desc">11주를 그대로 들고 있을 때예요. 확률은 우리가 정한 가정이고, 배당은 뺐어요. 손익은 모두 평균 매입가와 비교했어요.</p>
-    <div class="stocks">
-      <div class="stock"><div class="top"><span class="nm">좋은 경우<span class="what">1주 200만원</span></span><span class="pct"><small>확률</small>25%</span></div><div class="meter"><i style="width:25%"></i></div><p>가치 2,200만원, <b>약 +223만원(+11%)</b></p></div>
-      <div class="stock"><div class="top"><span class="nm">보통<span class="what">1주 140만원</span></span><span class="pct"><small>확률</small>40%</span></div><div class="meter"><i style="width:40%"></i></div><p>가치 1,540만원, <b>약 −437만원(−22%)</b></p></div>
-      <div class="stock"><div class="top"><span class="nm">나쁜 경우<span class="what">1주 80만원</span></span><span class="pct"><small>확률</small>35%</span></div><div class="meter"><i style="width:35%"></i></div><p>가치 880만원, <b>약 −1,097만원(−56%)</b></p></div>
-    </div>
-    <p class="care">세 가지 중 좋은 경우에만 본전을 넘어요. 보통이면 지금보다 올라도 아직 손해예요.</p>
-  </section>
-
-  <section>
-    <h2>앞으로 어떻게 할까요</h2>
-    <p class="desc">산 가격이 아니라 앞으로의 전망만 보고 정해요.</p>
-    <div class="qa">
-      <div><b>지금 가진 11주는</b><span>팔지 않고 들고 가요. 손해를 만회하려고 더 사지는 않아요.</span></div>
-      <div><b>보증금으로 새로 사는 몫은</b><span>이 11주와 따로예요. 1월에는 사지 않고, 1월 말 하이닉스 실적과 삼성전자 이사회 발표를 본 뒤 정해요. <a href="#rules">보증금 투자계획 탭에서 자세한 규칙 보기</a></span></div>
-      <div><b>반도체가 너무 많아지면</b><span>모든 계좌의 반도체 비중이 55%가 되면 더 사지 않아요. 60%를 넘으면 12월에 하이닉스부터 팔아 55%로 줄여요.</span></div>
-      <div><b>전망이 깨지는 신호는</b><span>범용 D램 계약가격이 두 분기 연속 내리고, 빅테크가 2027년 투자를 줄일 때예요. 이때는 남길지 코스피 200 ETF로 바꿀지 다시 정해요.</span></div>
+    <div class="stocks gap">
+      <div class="stock"><div class="top"><span class="nm">잘한 것</span></div><ul>
+        <li>12월 초부터 4월 말까지 1주 53만~131만원에 113주까지 모았어요.</li>
+        <li>6월 18일에 35주를 평균 265.5만원에 팔았어요.</li></ul></div>
+      <div class="stock"><div class="top"><span class="nm">아쉬운 것</span></div><ul>
+        <li>5월 13일과 18일에 240주를 팔고 같은 날 301주를 더 비싸게 샀어요. 여기에 <b>약 1,000만원</b>이 들었어요.</li>
+        <li>6월 22일부터 7월 초에 29주를 평균 267.4만원에 다시 사서 <b>약 2,400만원</b> 손해였어요.</li>
+        <li>집 잔금에 맞춰 7월 24일에 95주를 평균 184.6만원에 한꺼번에 팔았어요. 6월 18일 가격이었다면 <b>약 7,690만원</b>을 더 받았을 거예요.</li></ul></div>
     </div>
   </section>
 
   <section>
-    <h2>다시 볼 날</h2>
-    <ul class="tl">
-      <li><div class="when">2027년 1월 말</div><div class="what2">하이닉스 4분기 실적 발표</div></li>
-      <li><div class="when">2027년 1월 말</div><div class="what2">삼성전자 이사회 발표</div></li>
-      <li><div class="when">2027년 1~2월</div><div class="what2">빅테크 투자 계획 발표</div></li>
+    <h2>다른 종목은 얼마나 벌었나요</h2>
+    <p class="desc">토스 기본 계좌 기준이고, 배당과 이자는 뺐어요.</p>
+    <div class="chart"><ul class="hb"><li><span class="hn">HANARO CAPEX설비투자</span><span class="hv">+1,149만원</span><span class="ht"><i class="" style="left:15.70%;width:84.30%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">IBK K-AI반도체코어테크</span><span class="hv">+858만원</span><span class="ht"><i class="" style="left:15.70%;width:62.95%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">HANARO 전력설비투자</span><span class="hv">+315만원</span><span class="ht"><i class="" style="left:15.70%;width:23.11%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">반에크 반도체 ETF</span><span class="hv">+255만원</span><span class="ht"><i class="" style="left:15.70%;width:18.71%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">LS ELECTRIC</span><span class="hv">+220만원</span><span class="ht"><i class="" style="left:15.70%;width:16.14%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">PLUS 코스피50</span><span class="hv">+200만원</span><span class="ht"><i class="" style="left:15.70%;width:14.67%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">일진전기</span><span class="hv">+154만원</span><span class="ht"><i class="" style="left:15.70%;width:11.30%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">한화에어로스페이스</span><span class="hv">+148만원</span><span class="ht"><i class="" style="left:15.70%;width:10.86%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">HD현대일렉트릭</span><span class="hv">+138만원</span><span class="ht"><i class="" style="left:15.70%;width:10.12%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">샌디스크</span><span class="hv">+65만원</span><span class="ht"><i class="" style="left:15.70%;width:4.77%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">나머지 합계</span><span class="hv">+90만원</span><span class="ht"><i class="" style="left:15.70%;width:6.60%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">버티브</span><span class="hv">−163만원</span><span class="ht"><i class="neg" style="left:3.74%;width:11.96%"></i><u style="left:15.70%"></u></span></li><li><span class="hn">KODEX 바이오</span><span class="hv">−214만원</span><span class="ht"><i class="neg" style="left:0.00%;width:15.70%"></i><u style="left:15.70%"></u></span></li></ul></div>
+  </section>
+
+  <section>
+    <h2>다른 계좌</h2>
+    <p class="desc">연금과 ISA의 손실은 대부분 하이닉스가 가장 비쌌던 6월 말~7월 초에 반도체 ETF로 옮긴 데서 나왔어요.</p>
+    <div class="chart">
+      <table><thead><tr><th scope="col">계좌</th><th scope="col">손익</th></tr></thead><tbody>
+        <tr><th scope="row">연금저축 1</th><td>약 −601만원</td></tr>
+        <tr><th scope="row">ISA</th><td>−91만원</td></tr>
+        <tr><th scope="row">연금저축 2</th><td>−64만원</td></tr>
+        <tr><th scope="row">금 6g</th><td>−57만원</td></tr>
+      </tbody></table>
+    </div>
+    <div class="stocks gap">
+      <div class="stock"><div class="top"><span class="nm">토스 RIA</span><span class="pct">약 −363만원</span></div><p class="sp">4월에 해외주식을 옮겨 팔고 HANARO 전력설비투자 124주, HANARO CAPEX설비투자 28주를 샀어요. 손익은 옮긴 뒤의 값이에요. 양도세 공제를 지키려면 2027년 4월 말쯤까지 돈을 빼면 안 돼요.</p></div>
+      <div class="stock"><div class="top"><span class="nm">퇴직연금(IRP)</span><span class="pct">2,022만원</span></div><p class="sp">지금 금액이고, 산 값보다 1,164만원 적어요. 이 기간 손익을 따로 떼지 못해 전체 손익에서 뺐어요.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>다르게 했다면</h2>
+    <p class="desc">같은 날 같은 돈을 넣고 뺐다고 보고 토스 기본 계좌와 비교했어요.</p>
+    <div class="chart"><ul class="hb"><li><span class="hn">하이닉스만 들고 있었다면</span><span class="hv">약 +1억 7,225만원</span><span class="ht"><i class="" style="left:0.00%;width:100.00%"></i></span></li><li><span class="hn">실제</span><span class="hv">+9,574만원</span><span class="ht"><i class="hot" style="left:0.00%;width:55.58%"></i></span></li><li><span class="hn">KODEX 200</span><span class="hv">약 +5,890만원</span><span class="ht"><i class="" style="left:0.00%;width:34.19%"></i></span></li><li><span class="hn">미국 S&amp;P500</span><span class="hv">약 +2,385만원</span><span class="ht"><i class="" style="left:0.00%;width:13.85%"></i></span></li></ul></div>
+    <ul class="ynote">
+      <li>KODEX 200과 S&amp;P500은 중간에 뺄 돈이 모자랐어요.</li>
+      <li>넣고 뺀 돈의 영향을 없앤 수익률은 약 +11%로 KODEX 200의 +49%보다 낮아요. 많이 번 건 큰돈이 들어 있던 봄에 하이닉스가 크게 오른 덕이에요.</li>
+      <li>하이닉스만 들고 있는 선택은 결과를 알고 나서 한 비교예요.</li>
     </ul>
   </section>
 
+  <section>
+    <h2>앞으로 지킬 것</h2>
+    <p class="desc">올해 겪은 일에서 정한 규칙이에요.</p>
+    <div class="stock"><ul class="keep">
+      <li>쓸 날짜가 정해진 돈은 먼저 빼 둬요.</li>
+      <li>반도체는 모든 계좌를 합쳐 55%까지만 담아요. 6월 말 토스 계좌의 하이닉스 비중은 88%였어요.</li>
+      <li>판 종목을 바로 더 비싸게 되사지 않아요.</li>
+      <li>크게 오른 뒤 모든 계좌를 같은 업종으로 옮기지 않아요.</li>
+      <li>지금 가진 하이닉스 11주는 팔지 않고 들고 가요. 손해를 만회하려고 더 사지는 않아요.</li>
+    </ul></div>
+    <p class="more"><a href="#rules">보증금 투자계획 탭에서 자세한 규칙 보기</a></p>
+  </section>
+
   <footer>
-    가진 주식 수와 평균 매입가는 토스증권 2026년 12월 7일 조회값이고, 거래내역과 맞춰 봤어요. 주가는 네이버 금융 종가예요. 그 뒤에 사고판 것이 있으면 다를 수 있어요. 투자 권유가 아니라 우리 집 투자를 함께 보기 위한 정리예요. 정리 · 투자매니저
+    증권사 거래내역과 토스증권 조회(2026년 12월 22일), RIA는 앱 화면으로 확인했어요. 확정 손익은 평균 매입가 기준 추정이고, 주가는 네이버 금융 등 종가예요. 투자 권유가 아니라 우리 집 투자를 함께 보기 위한 정리예요. 정리 · 투자매니저
   </footer>
 </div>
 </main>
@@ -560,7 +657,7 @@
   (() => {
     const list = document.querySelector('.tabs'), tabs = [...list.children];
     const panels = tabs.map(t => document.querySelector(t.hash));
-    const titles = [document.title, '이미 가진 하이닉스, 지금은 이래요'];
+    const titles = [document.title, '2025년 말에 종목을 정리한 뒤, 이렇게 됐어요'];
     document.documentElement.classList.add('js');
     list.setAttribute('role', 'tablist');
     tabs.forEach((t, i) => {
