@@ -15,6 +15,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#faf8f4">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+  // 본문을 그리기 전에 볼 탭을 정해서, 불러오는 동안 두 내용이 함께 보이거나 자리가 바뀌지 않게 해요.
+  document.documentElement.classList.add('js');
+  document.documentElement.dataset.tab = location.hash === '#hynix' ? 'hynix' : 'plan';
+</script>
 <style>
   :root {
     --bg: #faf8f4; --paper: #ffffff; --ink: #2b2a27; --ink2: #75716a; --ink3: #a39e95; --line: #ebe7df;
@@ -220,13 +225,13 @@
     .tabs { background: rgba(255,253,249,.9); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
   }
   .tabs a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--ink2); font-weight: 600; font-size: .95rem; line-height: 1.3; white-space: nowrap; text-decoration: none; touch-action: manipulation; }
-  .tabs a[aria-selected="true"] { background: var(--g1); color: #fff; }
+  [data-tab="plan"] .tabs a[href="#plan"], [data-tab="hynix"] .tabs a[href="#hynix"] { background: var(--g1); color: #fff; }
   .tabs a:focus-visible, .panel a:focus-visible, summary:focus-visible { outline: 2px solid var(--g2); outline-offset: 2px; }
   .panel { scroll-margin-top: 84px; }
   .panel:focus { outline: none; }
   .panel:focus-visible { outline: 2px solid var(--g4); outline-offset: 12px; border-radius: 4px; }
   @media (hover: none) and (pointer: coarse) { .panel:focus-visible { outline: none; } } /* 새로고침 뒤 #hynix에 테두리가 생기지 않게 */
-  .panel[hidden] { display: none; }
+  [data-tab="plan"] #hynix, [data-tab="hynix"] #plan { display: none; }
   .panel + .panel { margin-top: 96px; }
   .js .panel + .panel { margin-top: 0; }
 
@@ -663,7 +668,6 @@
     const list = document.querySelector('.tabs'), tabs = [...list.children];
     const panels = tabs.map(t => document.querySelector(t.hash));
     const titles = [document.title, '2025년 말에 종목을 정리한 뒤, 이렇게 됐어요'];
-    document.documentElement.classList.add('js');
     list.setAttribute('role', 'tablist');
     tabs.forEach((t, i) => {
       t.setAttribute('role', 'tab'); t.id = 'tab-' + panels[i].id; t.setAttribute('aria-controls', panels[i].id);
@@ -671,6 +675,7 @@
     });
     const show = n => {
       tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; });
+      document.documentElement.dataset.tab = panels[n].id;
       document.title = titles[n];
     };
     const pick = n => { if (location.hash !== tabs[n].hash) history.pushState(null, '', tabs[n].hash); show(n); scrollTo(0, 0); };
@@ -729,11 +734,12 @@
   // 당겨서 새로고침: 맨 위에서 한 손가락으로 아래로 당겼다 놓을 때만, 캐시 대신 최신 배포본을 받아 와요.
   (() => {
     if (!('ontouchstart' in window)) return;
-    const SLOP = 10, LIMIT = 70, HOLD = 56, TIMEOUT = 8000;
+    const SLOP = 10, LIMIT = 70, HOLD = 56, TIMEOUT = 8000, SHOWN = 500;
+    const MAX = 120, SOFT = 150, SPRING = 14; // 당김 한계, 저항, 되돌아가는 빠르기
     const words = { pull: '당겨서 새로고침', ready: '놓으면 새로고침', busy: '새로고침 중', fail: '연결을 확인해 주세요' };
     const pill = document.getElementById('ptr'), ring = pill.querySelector('i'), text = pill.querySelector('span');
     const main = document.querySelector('main'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let touch = null, dist = 0, busy = false, timer;
+    let touch = null, dist = 0, speed = 0, busy = false, timer, frame;
 
     // 브라우저 자체의 당겨서 새로고침과 두 번 실행되지 않게 해요.
     document.documentElement.style.overscrollBehaviorY = 'contain';
@@ -742,26 +748,48 @@
       if (pill.dataset.state === state) return;
       pill.dataset.state = state; text.textContent = words[state] || '';
     };
-    const place = (d, ease) => {
+    const place = d => {
       dist = d;
-      main.style.transition = pill.style.transition = ease && !calm.matches ? 'transform .25s ease-out, opacity .25s ease-out' : 'none';
-      main.style.transform = d ? `translateY(${d}px)` : '';
-      pill.style.transform = `translate(-50%, ${d - 46}px)`;
+      // 동작 줄이기: 본문은 그대로 두고, 탭 바로 아래 빈자리에 안내만 나타나요.
+      const still = calm.matches;
+      main.style.transform = d && !still ? `translateY(${d}px)` : '';
+      pill.style.transform = `translate(-50%, ${still ? 82 : d - 46}px)`;
       pill.style.opacity = Math.min(1, d / 40);
-      ring.style.transform = `rotate(${d * 4}deg)`;
+      ring.style.transform = still ? '' : `rotate(${d * 4}deg)`;
     };
-    const settle = () => { place(0, true); clearTimeout(timer); timer = setTimeout(say, 250, ''); };
+    // 손가락이 움직인 거리 ↔ 화면이 내려온 거리. 당길수록 덜 따라와요.
+    const pulled = y => MAX * (1 - Math.exp(-Math.max(0, y) / SOFT));
+    const finger = d => -SOFT * Math.log(1 - Math.min(d, MAX - 1) / MAX);
+    // 지금 위치와 속도를 그대로 이어받아 to까지 부드럽게 가요. 도중에 잡으면 그 자리에서 멈춰요.
+    const glide = (to, done) => {
+      cancelAnimationFrame(frame);
+      let last = performance.now();
+      const step = now => {
+        const t = Math.min(Math.max(now - last, 0), 32) / 1000, off = dist - to, k = speed + SPRING * off, fade = Math.exp(-SPRING * t);
+        last = now;
+        speed = (speed - SPRING * k * t) * fade;
+        const d = Math.max(0, to + (off + k * t) * fade);
+        if (Math.abs(d - to) < .3 && Math.abs(speed) < 10) { speed = 0; place(to); if (done) done(); return; }
+        place(d); frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    const settle = () => { clearTimeout(timer); glide(0, () => say('')); };
     const drop = () => { const pulling = touch && touch.pulling; touch = null; if (pulling) settle(); };
 
     const refresh = async () => {
-      busy = true; say('busy'); place(HOLD, true);
+      busy = true; say('busy');
+      const shown = new Promise(done => glide(HOLD, done)), least = new Promise(done => setTimeout(done, SHOWN));
       const ctl = new AbortController(), limit = setTimeout(() => ctl.abort(), TIMEOUT);
       try {
         const res = await fetch(location.href.split('#')[0], { cache: 'reload', signal: ctl.signal });
         if (!res.ok) throw new Error(res.status);
         await res.text();
+        await Promise.all([shown, least]);
+        await new Promise(done => glide(0, done)); // 제자리로 접은 뒤 불러와야 화면이 바뀔 때 튀지 않아요.
         location.reload(); // 주소의 #hynix가 그대로라 보던 탭도 유지돼요.
       } catch {
+        await shown;
         busy = false; say('fail');
         timer = setTimeout(settle, 2500);
       } finally { clearTimeout(limit); }
@@ -770,35 +798,44 @@
     const move = e => {
       if (!touch) return;
       if (e.touches.length > 1 || !e.cancelable) return drop();
-      const t = e.touches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+      const t = e.touches[0];
+      if (touch.again) { touch.y = t.clientY; touch.again = false; } // 브라우저가 모아 뒀다 한 번에 주는 첫 움직임은 빼요.
+      const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
       if (!touch.pulling) {
         const down = dy > 0 && dy > Math.abs(dx);
         if (Math.hypot(dx, dy) >= SLOP) {
           if (!down || scrollY > 0) return drop();
           touch.pulling = !busy;
-          if (!busy) clearTimeout(timer);
         }
         // 아이폰은 처음 움직임부터 막아야 화면이 함께 끌려 내려오지 않아요.
         if (down) { e.preventDefault(); touch.held = true; }
         if (!touch.pulling) return;
       }
-      if (dy <= 0) return drop();
       e.preventDefault();
-      place(120 * (1 - Math.exp(-Math.max(0, dy - SLOP) / 150)));
+      const from = dist, gap = e.timeStamp - touch.last;
+      place(pulled(touch.from + dy));
+      if (gap > 0) speed = Math.max(-900, Math.min(900, (dist - from) / gap * 1000));
+      touch.last = e.timeStamp;
       say(dist >= LIMIT ? 'ready' : 'pull');
     };
 
     addEventListener('touchstart', e => {
       drop();
       const zoomed = window.visualViewport && visualViewport.scale > 1.01;
-      if (e.touches.length !== 1 || scrollY > 0 || zoomed) return;
+      if (e.touches.length !== 1 || Math.abs(scrollY) > 1 || zoomed) return; // 아이폰 고무줄 스크롤이 돌아오는 중(음수)에도 겹치지 않게 해요.
       const t = e.touches[0];
-      touch = { x: t.clientX, y: t.clientY, at: e.timeStamp, pulling: false, held: false };
+      touch = { x: t.clientX, y: t.clientY, at: e.timeStamp, last: e.timeStamp, from: -SLOP, pulling: false, held: false };
+      if (busy) return;
+      cancelAnimationFrame(frame); clearTimeout(timer);
+      if (!dist) return;
+      // 되돌아가는 중에 다시 잡으면 그 자리에서 이어서 당겨요.
+      speed = 0; touch.pulling = touch.again = true; touch.from = finger(dist);
     }, { passive: true });
     addEventListener('touchend', e => {
       const last = touch;
       if (!last) return;
       if (last.pulling) {
+        if (e.timeStamp - last.last > 60) speed = 0; // 멈췄다 놓으면 그 자리에서 출발해요.
         if (dist < LIMIT) return drop();
         touch = null; refresh();
         return;
