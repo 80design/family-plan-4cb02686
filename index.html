@@ -293,6 +293,19 @@
   .copy p.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .copy .addr { display: block; color: var(--ink); overflow-wrap: anywhere; word-break: normal; -webkit-user-select: all; user-select: all; }
 
+  /* pull to refresh */
+  .ptr { position: fixed; z-index: 8; left: 50%; top: env(safe-area-inset-top, 0px); display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 13px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px; color: var(--ink2); font-size: .84rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    opacity: 0; transform: translate(-50%, -46px); pointer-events: none; }
+  .ptr i { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--g2); border-radius: 50%; }
+  .ptr[data-state="ready"], .ptr[data-state="busy"] { color: var(--g1); }
+  .ptr[data-state="ready"] i { border-color: var(--g2); }
+  .ptr[data-state="busy"] i { animation: ptr-spin .8s linear infinite; }
+  .ptr[data-state="fail"] { padding-left: 16px; }
+  .ptr[data-state="fail"] i { display: none; }
+  @keyframes ptr-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ptr[data-state="busy"] i { animation: none; } }
+
   @media (max-width: 360px) { .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
   @media (max-width: 420px) { h1 { font-size: 1.7rem; } .stat .v { font-size: 1.35rem; } }
 </style>
@@ -638,6 +651,7 @@
 </div>
 </main>
 <div class="tip" id="tip"></div>
+<div class="ptr" id="ptr"><i aria-hidden="true"></i><span role="status" aria-live="polite"></span></div>
 <script>
   // 탭: 자바스크립트가 꺼져 있으면 두 내용이 이어서 보이고, 위 링크는 바로가기로 동작해요.
   (() => {
@@ -705,6 +719,103 @@
       }
     });
     box.hidden = false;
+  })();
+
+  // 당겨서 새로고침: 맨 위에서 한 손가락으로 아래로 당겼다 놓을 때만, 캐시 대신 최신 배포본을 받아 와요.
+  (() => {
+    if (!('ontouchstart' in window)) return;
+    const SLOP = 10, LIMIT = 70, HOLD = 56, TIMEOUT = 8000;
+    const words = { pull: '당겨서 새로고침', ready: '놓으면 새로고침', busy: '새로고침 중', fail: '연결을 확인해 주세요' };
+    const pill = document.getElementById('ptr'), ring = pill.querySelector('i'), text = pill.querySelector('span');
+    const main = document.querySelector('main'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let touch = null, dist = 0, busy = false, timer;
+
+    // 브라우저 자체의 당겨서 새로고침과 두 번 실행되지 않게 해요.
+    document.documentElement.style.overscrollBehaviorY = 'contain';
+
+    const say = state => {
+      if (pill.dataset.state === state) return;
+      pill.dataset.state = state; text.textContent = words[state] || '';
+    };
+    const place = (d, ease) => {
+      dist = d;
+      main.style.transition = pill.style.transition = ease && !calm.matches ? 'transform .25s ease-out, opacity .25s ease-out' : 'none';
+      main.style.transform = d ? `translateY(${d}px)` : '';
+      pill.style.transform = `translate(-50%, ${d - 46}px)`;
+      pill.style.opacity = Math.min(1, d / 40);
+      ring.style.transform = `rotate(${d * 4}deg)`;
+    };
+    const settle = () => { place(0, true); clearTimeout(timer); timer = setTimeout(say, 250, ''); };
+    const drop = () => { const pulling = touch && touch.pulling; touch = null; if (pulling) settle(); };
+
+    const refresh = async () => {
+      busy = true; say('busy'); place(HOLD, true);
+      const ctl = new AbortController(), limit = setTimeout(() => ctl.abort(), TIMEOUT);
+      try {
+        const res = await fetch(location.href.split('#')[0], { cache: 'reload', signal: ctl.signal });
+        if (!res.ok) throw new Error(res.status);
+        await res.text();
+        location.reload(); // 주소의 #hynix가 그대로라 보던 탭도 유지돼요.
+      } catch {
+        busy = false; say('fail');
+        timer = setTimeout(settle, 2500);
+      } finally { clearTimeout(limit); }
+    };
+
+    const move = e => {
+      if (!touch) return;
+      if (e.touches.length > 1 || !e.cancelable) return drop();
+      const t = e.touches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+      if (!touch.pulling) {
+        const down = dy > 0 && dy > Math.abs(dx);
+        if (Math.hypot(dx, dy) >= SLOP) {
+          if (!down || scrollY > 0) return drop();
+          touch.pulling = !busy;
+          if (!busy) clearTimeout(timer);
+        }
+        // 아이폰은 처음 움직임부터 막아야 화면이 함께 끌려 내려오지 않아요.
+        if (down) { e.preventDefault(); touch.held = true; }
+        if (!touch.pulling) return;
+      }
+      if (dy <= 0) return drop();
+      e.preventDefault();
+      place(120 * (1 - Math.exp(-Math.max(0, dy - SLOP) / 150)));
+      say(dist >= LIMIT ? 'ready' : 'pull');
+    };
+
+    addEventListener('touchstart', e => {
+      drop();
+      const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+      if (e.touches.length !== 1 || scrollY > 0 || zoomed) return;
+      const t = e.touches[0];
+      touch = { x: t.clientX, y: t.clientY, at: e.timeStamp, pulling: false, held: false };
+    }, { passive: true });
+    addEventListener('touchend', e => {
+      const last = touch;
+      if (!last) return;
+      if (last.pulling) {
+        if (dist < LIMIT) return drop();
+        touch = null; refresh();
+        return;
+      }
+      touch = null;
+      // 살짝 흔들린 탭은 위에서 막혀 클릭이 사라질 수 있어 직접 눌러 줘요.
+      const t = e.changedTouches[0];
+      if (!last.held || !e.cancelable || e.timeStamp - last.at > 500 || Math.hypot(t.clientX - last.x, t.clientY - last.y) >= SLOP) return;
+      e.preventDefault();
+      e.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, detail: 1, clientX: t.clientX, clientY: t.clientY }));
+    }, { passive: false });
+    addEventListener('touchcancel', drop);
+
+    // touchmove는 맨 위에 있을 때만 들어서, 아래쪽 일반 스크롤은 느려지지 않아요.
+    let on = false;
+    const listen = () => {
+      if (on === scrollY <= 0) return;
+      on = !on;
+      (on ? addEventListener : removeEventListener)('touchmove', move, { passive: false });
+    };
+    addEventListener('scroll', listen, { passive: true });
+    listen();
   })();
 
   const tip = document.getElementById('tip');
