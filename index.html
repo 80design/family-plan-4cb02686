@@ -22,11 +22,11 @@
     --c-dom: #7fc8a9; --c-us: #8fb4e3; --c-wait: #f2d27a; --c-cash: #b8b2a7; --sand: #f4efe6; --clay: #a0603a;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px); }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-size: 16px; line-height: 1.75; letter-spacing: -0.01em; word-break: keep-all; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 22px 80px; }
+  main { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 56px) 22px 80px; }
   .eyebrow { font-size: .78rem; letter-spacing: .14em; color: var(--g2); font-weight: 600; text-transform: uppercase; }
   h1 { font-size: 2rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; margin: 10px 0 18px; }
   .lead { color: var(--ink2); font-size: 1.02rem; margin: 0; }
@@ -214,17 +214,20 @@
 
   .care { margin-top: 18px; font-size: .9rem; color: var(--ink2); border-left: 3px solid var(--clay); padding: 2px 0 2px 14px; }
   /* tabs */
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--sand); border-radius: 14px; padding: 4px; margin: -24px 0 40px; }
-  .tabs a { text-align: center; padding: 10px 6px; border-radius: 11px; color: var(--ink2); font-weight: 600; font-size: .95rem; text-decoration: none; }
-  .tabs a[aria-selected="true"] { background: var(--paper); color: var(--g1); box-shadow: 0 1px 4px rgba(43,42,39,.1); }
+  .tabs { position: sticky; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 10px); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: fit-content; max-width: 100%;
+    margin: -28px auto 36px; padding: 4px; background: rgba(255,253,249,.96); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 18px rgba(43,42,39,.12); }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .tabs { background: rgba(255,253,249,.9); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+  }
+  .tabs a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: var(--ink2); font-weight: 600; font-size: .95rem; line-height: 1.3; white-space: nowrap; text-decoration: none; touch-action: manipulation; }
+  .tabs a[aria-selected="true"] { background: var(--g1); color: #fff; }
   .tabs a:focus-visible, .panel a:focus-visible, summary:focus-visible { outline: 2px solid var(--g2); outline-offset: 2px; }
-  .panel { scroll-margin-top: 160px; }
+  .panel { scroll-margin-top: 84px; }
   .panel:focus { outline: none; }
   .panel:focus-visible { outline: 2px solid var(--g4); outline-offset: 12px; border-radius: 4px; }
   .panel[hidden] { display: none; }
   .panel + .panel { margin-top: 96px; }
   .js .panel + .panel { margin-top: 0; }
-  #rules { scroll-margin-top: 24px; }
 
   /* hynix */
   .asof { margin-top: 32px; background: var(--sand); border-radius: 14px; padding: 14px 18px; }
@@ -306,7 +309,8 @@
   @keyframes ptr-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .ptr[data-state="busy"] i { animation: none; } }
 
-  @media (max-width: 360px) { .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
+  @media print { .tabs { position: static; box-shadow: none; } .ptr { display: none; } }
+  @media (max-width: 360px) { .tabs a { padding: 0 12px; } .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
   @media (max-width: 420px) { h1 { font-size: 1.7rem; } .stat .v { font-size: 1.35rem; } }
 </style>
 </head>
@@ -668,7 +672,7 @@
       tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; });
       document.title = titles[n];
     };
-    const pick = n => { if (location.hash !== tabs[n].hash) history.pushState(null, '', tabs[n].hash); show(n); };
+    const pick = n => { if (location.hash !== tabs[n].hash) history.pushState(null, '', tabs[n].hash); show(n); scrollTo(0, 0); };
     const fromHash = () => {
       const el = location.hash && document.getElementById(location.hash.slice(1));
       const n = el ? panels.findIndex(p => p.contains(el)) : 0;
@@ -680,7 +684,7 @@
       t.addEventListener('keydown', e => {
         const n = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1, ' ': i }[e.key];
         if (n === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
-        e.preventDefault(); pick(n); tabs[n].focus();
+        e.preventDefault(); pick(n); tabs[n].focus({ preventScroll: true });
       });
     });
     addEventListener('hashchange', fromHash);
