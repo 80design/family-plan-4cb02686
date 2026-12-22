@@ -282,6 +282,17 @@
   .chart thead th { color: var(--ink2); font-size: .84rem; }
 
   footer { margin-top: 72px; font-size: .78rem; color: var(--ink3); line-height: 1.7; }
+  /* copy address */
+  .copy { margin-top: 40px; padding-bottom: env(safe-area-inset-bottom); text-align: center; }
+  .copy[hidden] { display: none; }
+  .copy button { min-width: 172px; min-height: 44px; padding: 10px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    color: var(--ink2); font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.5; letter-spacing: inherit; cursor: pointer; touch-action: manipulation; }
+  .copy button:hover, .copy button:active { background: var(--soft); color: var(--g1); }
+  .copy button:focus-visible { outline: 2px solid var(--g2); outline-offset: 2px; }
+  .copy p { margin: 12px 0 0; font-size: .86rem; color: var(--ink2); }
+  .copy p.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .copy .addr { display: block; color: var(--ink); overflow-wrap: anywhere; word-break: normal; -webkit-user-select: all; user-select: all; }
+
   @media (max-width: 360px) { .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
   @media (max-width: 420px) { h1 { font-size: 1.7rem; } .stat .v { font-size: 1.35rem; } }
 </style>
@@ -620,6 +631,11 @@
     토스증권 거래내역과 계좌 조회(2026년 12월 22일), RIA는 앱 화면으로 확인했어요. 확정 손익은 평균 매입가 기준 추정이고, 주가는 네이버 금융 등 종가예요. 투자 권유가 아니라 우리 집 투자를 함께 보기 위한 정리예요. 정리 · 투자매니저
   </footer>
 </div>
+
+<div class="copy" id="copy" hidden>
+  <button type="button">보고서 주소 복사</button>
+  <p class="sr" role="status" aria-live="polite"></p>
+</div>
 </main>
 <div class="tip" id="tip"></div>
 <script>
@@ -656,6 +672,39 @@
     addEventListener('hashchange', fromHash);
     addEventListener('popstate', fromHash);
     fromHash();
+  })();
+
+  // 보고서 주소 복사: 클립보드 API → execCommand → 주소를 글자로 보여 주기 순서로 시도해요.
+  (() => {
+    const url = 'https://80design.github.io/family-plan-4cb02686/';
+    const box = document.getElementById('copy'), btn = box.querySelector('button'), msg = box.querySelector('p');
+    const label = btn.textContent;
+    let timer;
+    const legacy = () => {
+      const t = document.createElement('textarea');
+      t.value = url; t.readOnly = true;
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.append(t);
+      t.focus({ preventScroll: true }); t.setSelectionRange(0, url.length);
+      try { return document.execCommand('copy'); } catch { return false; }
+      finally { t.remove(); btn.focus({ preventScroll: true }); }
+    };
+    btn.addEventListener('click', async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(url); } catch { ok = legacy(); }
+      clearTimeout(timer);
+      msg.className = ok ? 'sr' : '';
+      if (ok) {
+        btn.textContent = msg.textContent = '복사했어요';
+        timer = setTimeout(() => { btn.textContent = label; msg.textContent = ''; }, 2000);
+      } else {
+        const addr = document.createElement('span');
+        addr.className = 'addr'; addr.textContent = url;
+        btn.textContent = label;
+        msg.replaceChildren('복사하지 못했어요. 아래 주소를 길게 눌러 복사해 주세요.', addr);
+      }
+    });
+    box.hidden = false;
   })();
 
   const tip = document.getElementById('tip');
