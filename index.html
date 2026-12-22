@@ -225,6 +225,7 @@
   .panel { scroll-margin-top: 84px; }
   .panel:focus { outline: none; }
   .panel:focus-visible { outline: 2px solid var(--g4); outline-offset: 12px; border-radius: 4px; }
+  @media (hover: none) and (pointer: coarse) { .panel:focus-visible { outline: none; } } /* 새로고침 뒤 #hynix에 테두리가 생기지 않게 */
   .panel[hidden] { display: none; }
   .panel + .panel { margin-top: 96px; }
   .js .panel + .panel { margin-top: 0; }
