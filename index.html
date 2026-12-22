@@ -302,6 +302,21 @@
   .copy p.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .copy .addr { display: block; color: var(--ink); overflow-wrap: anywhere; word-break: normal; -webkit-user-select: all; user-select: all; }
 
+  /* back to top */
+  .top-btn { position: fixed; z-index: 6; right: calc(env(safe-area-inset-right, 0px) + 16px); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; background: rgba(255,253,249,.96); border: 1px solid var(--line); border-radius: 50%;
+    box-shadow: 0 4px 18px rgba(43,42,39,.12); color: var(--g1); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    visibility: hidden; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s, visibility 0s .2s; }
+  .top-btn.on { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .top-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .top-btn:active { background: var(--soft); }
+  @media (hover: hover) { .top-btn:hover { background: var(--soft); } }
+  .top-btn:focus-visible { outline: 2px solid var(--g2); outline-offset: 2px; }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .top-btn { background: rgba(255,253,249,.9); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .top-btn { transform: none; transition: none; } }
+
   /* pull to refresh */
   .ptr { position: fixed; z-index: 8; left: 50%; top: env(safe-area-inset-top, 0px); display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 13px;
     background: var(--paper); border: 1px solid var(--line); border-radius: 18px; color: var(--ink2); font-size: .84rem; font-weight: 600; line-height: 1; white-space: nowrap;
@@ -315,7 +330,7 @@
   @keyframes ptr-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .ptr[data-state="busy"] i { animation: none; } }
 
-  @media print { .tabs { position: static; box-shadow: none; } .ptr { display: none; } }
+  @media print { .tabs { position: static; box-shadow: none; } .ptr, .top-btn { display: none; } }
   @media (max-width: 360px) { .tabs a { padding: 0 12px; } .chart { padding: 16px 12px; } .chart .four { font-size: .78rem; } .chart .four td { padding-left: 4px; } #hynix .stat { padding: 16px 12px; } #hynix .stat .v { font-size: 1.2rem; } }
   @media (max-width: 420px) { h1 { font-size: 1.7rem; } .stat .v { font-size: 1.35rem; } }
 </style>
@@ -660,6 +675,7 @@
   <p class="sr" role="status" aria-live="polite"></p>
 </div>
 </main>
+<button class="top-btn" id="top-btn" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <div class="tip" id="tip"></div>
 <div class="ptr" id="ptr"><i aria-hidden="true"></i><span role="status" aria-live="polite"></span></div>
 <script>
@@ -729,6 +745,19 @@
       }
     });
     box.hidden = false;
+  })();
+
+  // 맨 위로: 어느 정도 내려갔을 때만 나타나고, 주소는 바꾸지 않은 채 보던 탭의 맨 위로 가요.
+  (() => {
+    const btn = document.getElementById('top-btn'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => btn.classList.toggle('on', scrollY > 400);
+    btn.addEventListener('click', () => {
+      // 버튼이 사라져도 키보드 초점을 잃지 않게 보던 탭으로 옮겨요.
+      document.querySelector('.tabs [aria-selected="true"]').focus({ preventScroll: true });
+      scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+    addEventListener('scroll', update, { passive: true });
+    update();
   })();
 
   // 당겨서 새로고침: 맨 위에서 한 손가락으로 아래로 당겼다 놓을 때만, 캐시 대신 최신 배포본을 받아 와요.
